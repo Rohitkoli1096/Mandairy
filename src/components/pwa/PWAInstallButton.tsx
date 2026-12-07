@@ -48,10 +48,10 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
   const buttonClasses =
     variant === 'sidebar'
-      ? 'flex w-full items-center justify-center gap-2 rounded-[2px] border border-[#1E3A8A] bg-[#1E3A8A] px-3 py-2 text-xs font-bold text-white hover:bg-[#172554] transition-colors whitespace-nowrap shrink-0 cursor-pointer'
+      ? 'flex w-full min-h-[38px] items-center justify-center gap-2 rounded-lg border border-[#1E3A8A] bg-[#1E3A8A] px-3 py-2 text-xs font-bold text-white hover:bg-[#172554] transition-colors whitespace-nowrap shrink-0 cursor-pointer'
       : variant === 'landing'
-      ? 'inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#1E3A8A]/25 bg-[#EFF6FF] px-3 py-2 text-xs font-bold text-[#1E3A8A] hover:bg-[#DBEAFE] transition-colors whitespace-nowrap shrink-0 cursor-pointer'
-      : 'flex h-9 items-center gap-1.5 rounded-lg border border-[#1E3A8A] bg-[#1E3A8A] px-2.5 sm:px-3 text-xs font-bold text-white hover:bg-[#172554] transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+      ? 'inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#1E3A8A]/25 bg-[#EFF6FF] px-3.5 py-2 text-xs font-bold text-[#1E3A8A] hover:bg-[#DBEAFE] transition-colors whitespace-nowrap shrink-0 cursor-pointer'
+      : 'flex h-9 items-center gap-1.5 rounded-lg border border-[#1E3A8A] bg-[#1E3A8A] px-3 text-xs font-bold text-white hover:bg-[#172554] transition-colors whitespace-nowrap shrink-0 cursor-pointer';
 
   return (
     <>
@@ -73,7 +73,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           aria-modal="true"
           aria-labelledby="ios-pwa-install-title"
         >
-          <div className="w-full max-w-sm rounded-[2px] border border-slate-200 bg-white shadow-2xl overflow-hidden">
+          <div className="w-full max-w-sm rounded-3xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
             <div className="h-1 w-full bg-gradient-to-r from-[#1E3A8A] via-[#0D9488] to-[#F59E0B]" />
             <div className="p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">
@@ -95,15 +95,15 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label="Close installation guide"
-                  className="rounded-[2px] p-1 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
+                  className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               <ol className="mt-5 space-y-3 text-xs text-slate-700">
-                <li className="flex items-start gap-3 rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-[#1E3A8A] text-[11px] font-extrabold text-white">
+                <li className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1E3A8A] text-[11px] font-extrabold text-white">
                     1
                   </span>
                   <div className="space-y-0.5">
@@ -117,8 +117,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   </div>
                 </li>
 
-                <li className="flex items-start gap-3 rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-[#0D9488] text-[11px] font-extrabold text-white">
+                <li className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0D9488] text-[11px] font-extrabold text-white">
                     2
                   </span>
                   <div className="space-y-0.5">
@@ -132,8 +132,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   </div>
                 </li>
 
-                <li className="flex items-start gap-3 rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-[#D97706] text-[11px] font-extrabold text-white">
+                <li className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D97706] text-[11px] font-extrabold text-white">
                     3
                   </span>
                   <div className="space-y-0.5">
@@ -154,7 +154,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   setShowIOSGuide(false);
                   if (onActionComplete) onActionComplete();
                 }}
-                className="mt-5 w-full rounded-[2px] bg-[#0D0E10] py-2.5 text-xs font-bold text-white hover:bg-black transition-colors cursor-pointer"
+                className="mt-5 w-full min-h-[42px] rounded-lg bg-[#0D0E10] py-2.5 text-xs font-bold text-white hover:bg-black transition-colors cursor-pointer"
               >
                 Got it
               </button>
@@ -177,7 +177,7 @@ export const OfflineIndicator: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-16 lg:bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-50 flex items-center justify-between gap-3 rounded-[2px] border border-amber-300 bg-[#FFFBEB] px-3.5 py-2.5 text-xs text-amber-950 shadow-lg"
+      className="fixed bottom-20 lg:bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-50 flex items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-[#FFFBEB] px-4 py-2.5 text-xs text-amber-950 shadow-lg"
     >
       <div className="flex items-center gap-2 min-w-0">
         <WifiOff className="h-4 w-4 shrink-0 text-amber-700" />
@@ -188,7 +188,7 @@ export const OfflineIndicator: React.FC = () => {
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="inline-flex items-center gap-1 rounded-[2px] border border-amber-400 bg-white px-2.5 py-1 text-[11px] font-bold text-amber-950 hover:bg-amber-50 shrink-0 cursor-pointer"
+        className="inline-flex items-center gap-1 rounded-xl border border-amber-400 bg-white px-3 py-1 text-[11px] font-bold text-amber-950 hover:bg-amber-50 shrink-0 cursor-pointer"
       >
         <RefreshCw className="h-3 w-3" />
         <span>Retry</span>

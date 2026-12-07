@@ -251,7 +251,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
 
   if (isLoading) {
     return (
-      <div className="rounded-[2px] border border-slate-200 bg-white p-12">
+      <div className="rounded-3xl border border-slate-200 bg-white p-12 shadow-xs">
         <MandairyLogoLoader
           size="lg"
           label="Loading Billing & Subscriptions..."
@@ -273,7 +273,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
       )}
 
       {/* Clean Header + Section Switcher */}
-      <div className="rounded-[2px] border border-slate-200 bg-white overflow-hidden">
+      <div className="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-xs">
         <div className="h-1 w-full bg-gradient-to-r from-[#1E3A8A] via-[#0D9488] to-[#F59E0B]" />
         <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
@@ -291,7 +291,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
             </p>
           </div>
 
-          <div className="inline-flex rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-1 self-start lg:self-auto">
+          <div className="inline-flex rounded-lg border border-slate-200 bg-[#F8FAFC] p-1 self-start lg:self-auto">
             {(
               [
                 { id: 'plans', label: 'Plans & Checkout' },
@@ -303,7 +303,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-[2px] transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                   activeTab === tab.id
                     ? 'bg-[#0D0E10] text-[#D2F801]'
                     : 'text-slate-600 hover:text-[#0D0E10]'
@@ -334,9 +334,9 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                   receipt credits left ({used} used of {total})
                 </span>
               </div>
-              <div className="h-1.5 w-full sm:w-72 bg-slate-200 overflow-hidden">
+              <div className="h-2 w-full sm:w-72 rounded-full bg-slate-200 overflow-hidden">
                 <div
-                  className={`h-full transition-all duration-500 ${
+                  className={`h-full rounded-full transition-all duration-500 ${
                     remaining > 10 ? 'bg-[#10B981]' : remaining > 0 ? 'bg-amber-600' : 'bg-red-600'
                   }`}
                   style={{ width: `${Math.max(4, Math.min(100, (remaining / total) * 100))}%` }}
@@ -348,7 +348,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
               <button
                 type="button"
                 onClick={onNavigateToTemplates}
-                className="inline-flex items-center justify-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0D0E10] hover:border-[#0D0E10] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#0D0E10] hover:border-[#0D0E10] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <Layers className="h-3.5 w-3.5 text-[#10B981]" />
                 <span>Templates ({planSummary.unlockedTemplates.length}/3)</span>
@@ -386,7 +386,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
       {/* Feedback Banner */}
       {message && (
         <div
-          className={`flex items-center justify-between rounded-[2px] px-4 py-3 text-xs font-semibold border ${
+          className={`flex items-center justify-between rounded-2xl px-4 py-3 text-xs font-semibold border ${
             message.type === 'success'
               ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
               : 'bg-red-50 text-red-900 border-red-200'
@@ -412,7 +412,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
 
       {/* Newly Activated Subscription Feature Breakdown */}
       {activatedSummary && (
-        <div className="rounded-[2px] border border-emerald-300 bg-emerald-50/70 p-5 space-y-3">
+        <div className="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-[#10B981]" />
@@ -429,7 +429,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
               <button
                 type="button"
                 onClick={onNavigateToTemplates}
-                className="inline-flex items-center gap-1 rounded-[2px] bg-[#0D0E10] px-3 py-1.5 text-[11px] font-bold text-[#D2F801] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-xl bg-[#0D0E10] px-3.5 py-1.5 text-[11px] font-bold text-[#D2F801] cursor-pointer"
               >
                 <span>Inspect Receipt Templates</span>
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -440,7 +440,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
             {activatedSummary.features.map((feat) => (
               <div
                 key={feat}
-                className="flex items-center gap-2 rounded-[2px] border border-emerald-200 bg-white px-3 py-2 text-xs font-semibold text-[#0D0E10]"
+                className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-semibold text-[#0D0E10]"
               >
                 <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981] shrink-0" />
                 <span>{feat}</span>
@@ -452,7 +452,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
 
       {/* Low / Zero Credit Warning */}
       {isZeroCredits && (
-        <div className="rounded-[2px] border border-red-300 bg-red-50 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="rounded-2xl border border-red-300 bg-red-50 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
             <AlertTriangle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
             <div>
@@ -465,7 +465,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
           <button
             type="button"
             onClick={() => setActiveTab('plans')}
-            className="inline-flex items-center justify-center gap-1.5 rounded-[2px] bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 shrink-0 cursor-pointer"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 shrink-0 cursor-pointer"
           >
             <Zap className="h-3.5 w-3.5" />
             <span>Recharge From ₹79</span>
@@ -474,7 +474,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
       )}
 
       {!isZeroCredits && isLowCredits && (
-        <div className="rounded-[2px] border border-amber-300 bg-amber-50 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
             <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
             <p className="text-xs font-semibold text-amber-950">
@@ -484,7 +484,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
           <button
             type="button"
             onClick={() => setActiveTab('plans')}
-            className="inline-flex items-center justify-center rounded-[2px] bg-[#0D0E10] px-3.5 py-1.5 text-xs font-bold text-[#D2F801] shrink-0 cursor-pointer"
+            className="inline-flex min-h-[36px] items-center justify-center rounded-lg bg-[#0D0E10] px-4 py-1.5 text-xs font-bold text-[#D2F801] shrink-0 cursor-pointer"
           >
             Top Up Now
           </button>
@@ -494,7 +494,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
       {/* TAB 1: PLANS & RAZORPAY CHECKOUT */}
       {activeTab === 'plans' && (
         <div className="space-y-6">
-          <div id="credit-packages" className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
+          <div id="credit-packages" className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-slate-100">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#10B981]">
@@ -522,9 +522,9 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                 return (
                   <div
                     key={pkg.id}
-                    className={`flex flex-col rounded-[2px] border p-5 transition-colors ${
+                    className={`flex flex-col rounded-2xl border p-5 transition-colors ${
                       isPopular
-                        ? 'border-2 border-[#10B981] bg-emerald-50/15'
+                        ? 'border-2 border-[#10B981] bg-emerald-50/15 shadow-xs'
                         : isCurrentTier
                         ? 'border-2 border-[#0D0E10] bg-white'
                         : 'border-slate-200 bg-white hover:border-slate-300'
@@ -535,7 +535,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                         {isPopular ? 'Most Popular' : pkg.badge}
                       </span>
                       {isCurrentTier && (
-                        <span className="bg-[#0D0E10] px-1.5 py-0.5 text-[#D2F801]">Active</span>
+                        <span className="rounded-lg bg-[#0D0E10] px-2.5 py-0.5 text-[#D2F801]">Active</span>
                       )}
                     </div>
 
@@ -567,7 +567,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                       type="button"
                       onClick={() => handleInitiateCheckout(pkg)}
                       disabled={isCreatingOrder === pkg.id || (isFree && billing?.receiptCredits !== undefined)}
-                      className={`w-full rounded-[2px] py-2.5 px-3 text-xs font-bold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                      className={`w-full min-h-[40px] rounded-lg py-2.5 px-4 text-xs font-bold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap ${
                         isFree
                           ? 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
                           : isPopular
@@ -594,10 +594,10 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
             </div>
 
             {/* Enterprise Custom Tier Card */}
-            <div className="mt-6 rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="bg-[#0D0E10] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#D2F801]">
+                  <span className="rounded-lg bg-[#0D0E10] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#D2F801]">
                     Enterprise Trust
                   </span>
                   <span className="font-bold text-[#10B981]">5,000 Receipts · ₹1,499 One-Time</span>
@@ -615,7 +615,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                     type="button"
                     disabled={isCreatingOrder === enterprisePkg.id}
                     onClick={() => handleInitiateCheckout(enterprisePkg)}
-                    className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#0D0E10] px-4 py-2.5 text-xs font-bold text-[#D2F801] hover:bg-black cursor-pointer whitespace-nowrap"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0D0E10] px-4 py-2.5 text-xs font-bold text-[#D2F801] hover:bg-black cursor-pointer whitespace-nowrap"
                   >
                     <CreditCard className="h-3.5 w-3.5" />
                     <span>Upgrade Enterprise (₹1,499)</span>
@@ -623,7 +623,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                 )}
                 <a
                   href="mailto:rohitkoli97p@gmail.com?subject=Enterprise%20Mandal%20Inquiry"
-                  className="inline-flex items-center gap-1.5 rounded-[2px] bg-white border border-slate-200 px-3.5 py-2.5 text-xs font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer transition-colors whitespace-nowrap"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-xs font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer transition-colors whitespace-nowrap"
                 >
                   <span>Contact Desk</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -633,7 +633,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
           </div>
 
           {/* Plan Feature Comparison Matrix */}
-          <div className="rounded-[2px] border border-slate-200 bg-white overflow-hidden">
+          <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
             <div className="border-b border-slate-200 bg-[#F8FAFC] px-5 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#10B981]">
@@ -643,12 +643,14 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                   Feature Breakdown Across Free, Starter, Growth, Pro &amp; Enterprise
                 </h2>
               </div>
-              <span className="font-mono text-xs font-bold text-[#0D0E10]">Active: {currentPlan}</span>
+              <span className="rounded-lg bg-white border border-slate-200 px-3 py-1 font-mono text-xs font-bold text-[#0D0E10]">
+                Active: {currentPlan}
+              </span>
             </div>
 
             {/* Mobile Plan Selector + Stacked Matrix */}
             <div className="md:hidden p-4 space-y-3">
-              <div className="grid grid-cols-5 gap-1">
+              <div className="grid grid-cols-5 gap-1.5">
                 {PLAN_TIER_SPECS.map((tier) => {
                   const selected = tier.id === mobileMatrixTier;
                   const isCurrent = tier.id === currentPlan;
@@ -657,7 +659,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                       key={tier.id}
                       type="button"
                       onClick={() => setMobileMatrixTier(tier.id as any)}
-                      className={`rounded-[2px] border px-1 py-2 text-center transition-colors cursor-pointer ${
+                      className={`rounded-xl border px-1 py-2 text-center transition-colors cursor-pointer ${
                         selected
                           ? 'border-[#0D0E10] bg-[#0D0E10] text-white'
                           : isCurrent
@@ -673,11 +675,11 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                   );
                 })}
               </div>
-              <div className="divide-y divide-slate-100 rounded-[2px] border border-slate-200 bg-white">
+              <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
                 {FEATURE_DISTRIBUTION_MATRIX.map((row) => {
                   const val = row[mobileMatrixTier];
                   return (
-                    <div key={row.feature} className="flex items-center justify-between gap-3 px-3 py-2.5 text-xs">
+                    <div key={row.feature} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
                       <div className="min-w-0">
                         <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-400">
                           {row.category}
@@ -690,7 +692,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                         ) : val === false ? (
                           <span className="text-slate-300 font-bold">—</span>
                         ) : (
-                          <span className="rounded-[2px] bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-[#0D0E10]">
+                          <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-[#0D0E10]">
                             {val}
                           </span>
                         )}
@@ -763,7 +765,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
 
       {/* TAB 2: ASSIGNED & LOCKED FEATURES BREAKDOWN */}
       {activeTab === 'features' && (
-        <div className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#10B981]">
@@ -776,7 +778,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
             <button
               type="button"
               onClick={() => setActiveTab('plans')}
-              className="rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-3.5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer whitespace-nowrap"
+              className="rounded-lg bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer whitespace-nowrap"
             >
               Upgrade Plan Tiers
             </button>
@@ -786,7 +788,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
             {unlockedFeatureChecklist.map((item) => (
               <div
                 key={item.label}
-                className={`rounded-[2px] border p-4 flex flex-col justify-between gap-2.5 ${
+                className={`rounded-2xl border p-4 flex flex-col justify-between gap-2.5 ${
                   item.unlocked ? 'border-slate-200 bg-white' : 'border-slate-200 bg-[#F8FAFC]'
                 }`}
               >
@@ -826,7 +828,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
       {activeTab === 'history' && (
         <div className="space-y-6">
           {/* Credit Ledger History */}
-          <div className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-4">
               <div className="flex items-center gap-2">
                 <History className="h-4 w-4 text-[#0D0E10]" />
@@ -839,7 +841,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                 <select
                   value={activeLedgerFilter}
                   onChange={(e) => setActiveLedgerFilter(e.target.value)}
-                  className="rounded-[2px] border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0D0E10] focus:outline-none focus:border-[#0D0E10]"
+                  className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0D0E10] focus:outline-none focus:border-[#0D0E10]"
                 >
                   <option value="ALL">All Entries</option>
                   <option value="CREDIT">Recharges (+)</option>
@@ -859,12 +861,12 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                     return (
                       <div
                         key={entry.id}
-                        className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-2"
+                        className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-2"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <span
-                              className={`inline-flex items-center rounded-[2px] px-2 py-0.5 text-[10px] font-bold ${
+                              className={`inline-flex items-center rounded-lg px-2.5 py-0.5 text-[10px] font-bold ${
                                 isCredit
                                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                   : 'bg-white text-slate-700 border border-slate-200'
@@ -924,7 +926,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                             </td>
                             <td className="py-2.5 px-3 whitespace-nowrap">
                               <span
-                                className={`inline-flex items-center rounded-[2px] px-2 py-0.5 text-[10px] font-bold ${
+                                className={`inline-flex items-center rounded-lg px-2.5 py-0.5 text-[10px] font-bold ${
                                   isCredit
                                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                     : 'bg-slate-100 text-slate-700 border border-slate-200'
@@ -953,7 +955,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
           </div>
 
           {/* Payment Orders & Invoices History */}
-          <div className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <div className="flex items-center gap-2">
                 <CreditCard className="h-4 w-4 text-[#0D0E10]" />
@@ -978,7 +980,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                     return (
                       <div
                         key={order.id}
-                        className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-2.5"
+                        className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-2.5"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
@@ -992,7 +994,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                         <div className="flex items-center justify-between gap-2 border-t border-slate-200/70 pt-2">
                           <div className="flex items-center gap-2">
                             <span
-                              className={`inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 text-[10px] font-bold ${
+                              className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-0.5 text-[10px] font-bold ${
                                 order.status === 'PAID'
                                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                   : order.status === 'CREATED' || (order.status as any) === 'PENDING'
@@ -1010,7 +1012,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                           <button
                             type="button"
                             onClick={() => setSelectedInvoice(order)}
-                            className="inline-flex items-center gap-1 rounded-[2px] border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#0D0E10] hover:border-[#0D0E10] cursor-pointer"
+                            className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold text-[#0D0E10] hover:border-[#0D0E10] cursor-pointer"
                           >
                             <Printer className="h-3.5 w-3.5" />
                             <span>Receipt</span>
@@ -1054,7 +1056,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
                             </td>
                             <td className="py-2.5 px-3 whitespace-nowrap">
                               <span
-                                className={`inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 text-[10px] font-bold ${
+                                className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-0.5 text-[10px] font-bold ${
                                   order.status === 'PAID'
                                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                     : order.status === 'CREATED' || (order.status as any) === 'PENDING'
@@ -1102,7 +1104,7 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
       {/* Invoice Modal */}
       {selectedInvoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0E10]/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-[2px] border border-slate-200 bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
             <div className="text-center border-b border-slate-200 pb-4">
               <MandairyLogo className="mx-auto h-14 w-14" />
               <h3 className="font-heading text-lg font-extrabold text-[#0D0E10] mt-2">MANDAIRY SAAS INVOICE</h3>
@@ -1140,18 +1142,18 @@ export const BillingDashboard: React.FC<BillingDashboardProps> = ({ onNavigateTo
               </div>
             </div>
 
-            <div className="mt-6 flex gap-2">
+            <div className="mt-6 flex gap-2.5">
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="flex-1 rounded-[2px] border border-slate-200 bg-white py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer flex items-center justify-center gap-1.5"
+                className="flex-1 min-h-[40px] rounded-lg border border-slate-200 bg-white py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <Printer className="h-3.5 w-3.5" /> Print Invoice
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedInvoice(null)}
-                className="flex-1 rounded-[2px] bg-[#0D0E10] py-2 text-xs font-bold text-white hover:bg-black cursor-pointer"
+                className="flex-1 min-h-[40px] rounded-lg bg-[#0D0E10] py-2 text-xs font-bold text-white hover:bg-black cursor-pointer"
               >
                 Close
               </button>

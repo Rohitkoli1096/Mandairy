@@ -142,9 +142,9 @@ export const PlatformAdminDashboard: React.FC = () => {
         <button
           type="button"
           onClick={fetchStats}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer transition-colors"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer transition-colors"
         >
-          <RefreshCw className="h-3.5 w-3.5" />
+          <RefreshCw className="h-3.5 w-3.5 text-[#10B981]" />
           <span>Refresh Stats</span>
         </button>
       </div>
@@ -263,7 +263,7 @@ export const PlatformAdminDashboard: React.FC = () => {
         </div>
 
         {/* Mobile Registered Mandals Cards */}
-        <div className="md:hidden mt-4 space-y-2.5 max-h-[52vh] overflow-y-auto">
+        <div className="md:hidden mt-4 space-y-3 max-h-[52vh] overflow-y-auto">
           {filteredMandals.map((m: any) => {
             const b = m.billing || {};
             const rem = b.receiptCredits ?? 0;
@@ -273,7 +273,7 @@ export const PlatformAdminDashboard: React.FC = () => {
             return (
               <div
                 key={m.id}
-                className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-2.5"
+                className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -282,11 +282,11 @@ export const PlatformAdminDashboard: React.FC = () => {
                       {m.city}, {m.state} · {m.contactNumber}
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 rounded-[2px] bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-[#0D0E10] border border-slate-200">
+                  <span className="inline-flex shrink-0 rounded-lg bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#0D0E10] border border-slate-200">
                     {planName}
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-2 rounded-[2px] border border-slate-200 bg-white p-2 text-center">
+                <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-200 bg-white p-2.5 text-center">
                   <div>
                     <p className="text-[9px] font-bold uppercase text-slate-400">Credits</p>
                     <p className={`font-mono text-xs font-extrabold tabular-nums ${rem <= 5 ? 'text-red-600' : 'text-[#0D0E10]'}`}>
@@ -310,9 +310,9 @@ export const PlatformAdminDashboard: React.FC = () => {
                       setSelectedMandal(m);
                       setPlanTier(planName.toLowerCase());
                     }}
-                    className="inline-flex items-center gap-1 rounded-[2px] bg-[#0D0E10] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-black cursor-pointer"
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#0D0E10] px-3.5 py-1.5 text-[11px] font-semibold text-white hover:bg-black cursor-pointer"
                   >
-                    <PlusCircle className="h-3 w-3" />
+                    <PlusCircle className="h-3.5 w-3.5" />
                     <span>Adjust</span>
                   </button>
                 </div>
@@ -397,11 +397,11 @@ export const PlatformAdminDashboard: React.FC = () => {
         </h2>
 
         {/* Mobile Platform Orders Cards */}
-        <div className="md:hidden mt-4 space-y-2.5 max-h-[52vh] overflow-y-auto">
+        <div className="md:hidden mt-4 space-y-3 max-h-[52vh] overflow-y-auto">
           {recentOrders.map((ord: any) => (
             <div
               key={ord.id}
-              className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-2"
+              className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 space-y-2"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -414,7 +414,7 @@ export const PlatformAdminDashboard: React.FC = () => {
                 <span className="font-mono text-slate-500 truncate">
                   {ord.type || ord.itemType} · {new Date(ord.createdAt).toLocaleDateString('en-IN')}
                 </span>
-                <span className="inline-flex shrink-0 rounded-[2px] bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                <span className="inline-flex shrink-0 rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
                   {ord.status}
                 </span>
               </div>
@@ -463,7 +463,7 @@ export const PlatformAdminDashboard: React.FC = () => {
       {/* Adjust Modal */}
       {selectedMandal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0E10]/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
                 <h3 className="text-base font-extrabold text-[#0D0E10] font-heading">
@@ -474,7 +474,7 @@ export const PlatformAdminDashboard: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedMandal(null)}
-                className="text-slate-400 hover:text-[#0D0E10] font-bold cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-[#0D0E10] font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -489,7 +489,7 @@ export const PlatformAdminDashboard: React.FC = () => {
                   type="number"
                   value={adjustCredits}
                   onChange={(e) => setAdjustCredits(Number(e.target.value))}
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono font-bold text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-mono font-bold text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
                 />
               </div>
 
@@ -498,7 +498,7 @@ export const PlatformAdminDashboard: React.FC = () => {
                 <select
                   value={unlockTemplate}
                   onChange={(e) => setUnlockTemplate(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
                 >
                   <option value="">No change</option>
                   <option value="celebration">Unlock Celebration (₹99)</option>
@@ -511,7 +511,7 @@ export const PlatformAdminDashboard: React.FC = () => {
                 <select
                   value={planTier}
                   onChange={(e) => setPlanTier(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
                 >
                   <option value="">No change</option>
                   <option value="free">Free (30 credits)</option>
@@ -529,7 +529,7 @@ export const PlatformAdminDashboard: React.FC = () => {
                   value={adminNote}
                   onChange={(e) => setAdminNote(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
                 />
               </div>
 
@@ -537,14 +537,14 @@ export const PlatformAdminDashboard: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 rounded-lg bg-[#D2F801] border border-[#BFE200] py-2.5 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] disabled:opacity-50 cursor-pointer"
+                  className="flex-1 min-h-[42px] rounded-lg bg-[#D2F801] border border-[#BFE200] py-2.5 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? 'Saving...' : 'Apply Adjustments'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedMandal(null)}
-                  className="rounded-lg border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="min-h-[42px] rounded-lg border border-slate-200 px-5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>

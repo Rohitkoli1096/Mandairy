@@ -623,7 +623,7 @@ export const ProfileHub: React.FC<ProfileHubProps> = ({ onNavigateToTab }) => {
                 {[1, 2, 3, 4].map((step) => (
                   <div
                     key={step}
-                    className={`rounded-none ${
+                    className={`rounded-lg ${
                       passwordStrength.score >= step ? passwordStrength.color : 'bg-slate-200'
                     }`}
                   />

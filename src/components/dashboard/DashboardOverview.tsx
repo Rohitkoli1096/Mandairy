@@ -19,6 +19,9 @@ import {
   Zap,
   FileSpreadsheet,
   Lock,
+  TrendingUp,
+  Wallet,
+  Receipt,
 } from 'lucide-react';
 import {
   ComposedChart,
@@ -331,8 +334,8 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
       )}
 
       {/* Executive Header Strip */}
-      <section className="rounded-[2px] border border-slate-200 bg-white overflow-hidden">
-        <div className="h-1 w-full bg-gradient-to-r from-[#1E3A8A] via-[#0D9488] to-[#F59E0B]" />
+      <section className="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#1E3A8A] via-[#0D9488] to-[#F59E0B]" />
 
         <div className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-4 min-w-0">
@@ -378,7 +381,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
               onClick={fetchDashboardData}
               title="Refresh dashboard metrics"
               aria-label="Refresh dashboard metrics"
-              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
             >
               <RefreshCw className="h-3.5 w-3.5 text-[#10B981]" />
               <span>Sync</span>
@@ -389,7 +392,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 type="button"
                 id="btn-dash-add-expense"
                 onClick={onOpenExpenseModal}
-                className="flex-1 md:flex-none inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
+                className="flex-1 md:flex-none inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <MinusCircle className="h-3.5 w-3.5 text-red-600" />
                 <span>Add Expense</span>
@@ -401,7 +404,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 type="button"
                 id="btn-dash-add-income"
                 onClick={onOpenIncomeModal}
-                className="flex-1 md:flex-none inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
+                className="flex-1 md:flex-none inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#D2F801] border border-[#BFE200] px-5 py-2 text-xs font-extrabold text-[#0D0E10] shadow-xs hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <PlusCircle className="h-3.5 w-3.5" />
                 <span>Add Income</span>
@@ -411,13 +414,18 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
       </section>
 
-      {/* Row 1: 4 Clean Single-Elevation KPI Cards (2x2 on mobile & tablet, 4x1 on desktop) */}
+      {/* Row 1: 4 Curved KPI Cards with Circular Semantic Medallions (2x2 mobile, 4x1 desktop) */}
       <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-        <div className="rounded-[2px] border border-slate-200 bg-white p-3.5 sm:p-5">
-          <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
-            Total Vargani
-          </p>
-          <div className="mt-2 sm:mt-3 flex flex-wrap items-baseline justify-between gap-1 sm:gap-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 truncate">
+              Total Vargani
+            </p>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-[#10B981]">
+              <TrendingUp className="h-4 w-4" />
+            </span>
+          </div>
+          <div className="mt-2.5 sm:mt-3 flex flex-wrap items-baseline justify-between gap-1 sm:gap-2">
             <p className="text-lg sm:text-2xl font-extrabold text-[#0D0E10] font-heading tabular-nums">
               ₹{totalCollection.toLocaleString('en-IN')}
             </p>
@@ -425,11 +433,16 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-[2px] border border-slate-200 bg-white p-3.5 sm:p-5">
-          <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
-            Total Expenses
-          </p>
-          <div className="mt-2 sm:mt-3 flex flex-wrap items-baseline justify-between gap-1 sm:gap-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 truncate">
+              Total Expenses
+            </p>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+              <Receipt className="h-4 w-4" />
+            </span>
+          </div>
+          <div className="mt-2.5 sm:mt-3 flex flex-wrap items-baseline justify-between gap-1 sm:gap-2">
             <p className="text-lg sm:text-2xl font-extrabold text-[#0D0E10] font-heading tabular-nums">
               ₹{totalExpense.toLocaleString('en-IN')}
             </p>
@@ -437,11 +450,16 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-[2px] border border-slate-200 bg-white p-3.5 sm:p-5">
-          <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
-            In-Hand Balance
-          </p>
-          <div className="mt-2 sm:mt-3 flex flex-wrap items-baseline justify-between gap-1 sm:gap-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 truncate">
+              In-Hand Balance
+            </p>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[#0D0E10]">
+              <Wallet className="h-4 w-4" />
+            </span>
+          </div>
+          <div className="mt-2.5 sm:mt-3 flex flex-wrap items-baseline justify-between gap-1 sm:gap-2">
             <p className="text-lg sm:text-2xl font-extrabold text-[#0D0E10] font-heading tabular-nums">
               ₹{(stats?.currentBalance || 0).toLocaleString('en-IN')}
             </p>
@@ -449,11 +467,16 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-[2px] border border-slate-200 bg-white p-3.5 sm:p-5">
-          <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
-            Pending Pledges
-          </p>
-          <div className="mt-2 sm:mt-3 flex flex-wrap items-baseline justify-between gap-1 sm:gap-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 truncate">
+              Pending Pledges
+            </p>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600">
+              <Clock className="h-4 w-4" />
+            </span>
+          </div>
+          <div className="mt-2.5 sm:mt-3 flex flex-wrap items-baseline justify-between gap-1 sm:gap-2">
             <p className="text-lg sm:text-2xl font-extrabold text-[#0D0E10] font-heading tabular-nums">
               ₹{(stats?.pendingVargani || 0).toLocaleString('en-IN')}
             </p>
@@ -470,7 +493,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
       {/* Row 1.5: Balanced Workspace Split — Counter Shortcuts (7 cols) + Plan & Budget Health (5 cols) */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-stretch">
-        <div className="rounded-[2px] border border-slate-200 bg-white p-5 lg:col-span-7 flex flex-col justify-between gap-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-[#0D0E10] font-heading">
@@ -483,21 +506,23 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateToTab('help')}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-[#0D0E10] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-[#FAFAFA] px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-[#0D0E10] cursor-pointer whitespace-nowrap"
             >
               <BookOpen className="h-3.5 w-3.5" />
               <span>Guide</span>
             </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {canIssueIncome && (
               <button
                 type="button"
                 onClick={onOpenPendingModal}
-                className="flex items-center gap-2.5 rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3 py-2.5 text-left hover:border-slate-300 hover:bg-white transition-colors cursor-pointer"
+                className="flex min-h-[54px] items-center gap-2.5 rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-2.5 text-left hover:border-amber-200 hover:bg-white transition-all cursor-pointer"
               >
-                <Clock className="h-4 w-4 text-amber-600 shrink-0" />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                  <Clock className="h-4 w-4" />
+                </span>
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-[#0D0E10] truncate">Add Pledge</p>
                   <p className="text-[10px] text-slate-500 truncate">Pending vargani</p>
@@ -508,9 +533,11 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             <button
               type="button"
               onClick={onOpenUpiModal}
-              className="flex items-center gap-2.5 rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3 py-2.5 text-left hover:border-slate-300 hover:bg-white transition-colors cursor-pointer"
+              className="flex min-h-[54px] items-center gap-2.5 rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-2.5 text-left hover:border-emerald-200 hover:bg-white transition-all cursor-pointer"
             >
-              <QrCode className="h-4 w-4 text-[#10B981] shrink-0" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#10B981]">
+                <QrCode className="h-4 w-4" />
+              </span>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-[#0D0E10] truncate">Quick UPI QR</p>
                 <p className="text-[10px] text-slate-500 truncate">Direct Mandal VPA</p>
@@ -520,9 +547,11 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateToTab('qr')}
-              className="flex items-center gap-2.5 rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3 py-2.5 text-left hover:border-slate-300 hover:bg-white transition-colors cursor-pointer"
+              className="flex min-h-[54px] items-center gap-2.5 rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-2.5 text-left hover:border-slate-300 hover:bg-white transition-all cursor-pointer"
             >
-              <Layers className="h-4 w-4 text-[#0D0E10] shrink-0" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[#0D0E10]">
+                <Layers className="h-4 w-4" />
+              </span>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-[#0D0E10] truncate">Standee Studio</p>
                 <p className="text-[10px] text-slate-500 truncate">Poster PNG &amp; Kiosk</p>
@@ -532,9 +561,11 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateToTab('receipt-downloads')}
-              className="flex items-center gap-2.5 rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3 py-2.5 text-left hover:border-slate-300 hover:bg-white transition-colors cursor-pointer"
+              className="flex min-h-[54px] items-center gap-2.5 rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-2.5 text-left hover:border-slate-300 hover:bg-white transition-all cursor-pointer"
             >
-              <FileDown className="h-4 w-4 text-slate-600 shrink-0" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <FileDown className="h-4 w-4" />
+              </span>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-[#0D0E10] truncate">PNG / PDF</p>
                 <p className="text-[10px] text-slate-500 truncate">Download receipts</p>
@@ -552,13 +583,15 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                     ? 'Download complete Mandal backup in one Excel workbook'
                     : 'Requires STARTER plan (₹79) or higher — Click to upgrade'
                 }
-                className="flex items-center gap-2.5 rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3 py-2.5 text-left hover:border-slate-300 hover:bg-white transition-colors cursor-pointer disabled:opacity-50"
+                className="flex min-h-[54px] items-center gap-2.5 rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-2.5 text-left hover:border-slate-300 hover:bg-white transition-all cursor-pointer disabled:opacity-50"
               >
-                {entitlements.allDataBackup ? (
-                  <Archive className="h-4 w-4 text-[#0D0E10] shrink-0" />
-                ) : (
-                  <Lock className="h-4 w-4 text-amber-600 shrink-0" />
-                )}
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${entitlements.allDataBackup ? 'bg-slate-100 text-[#0D0E10]' : 'bg-amber-50 text-amber-600'}`}>
+                  {entitlements.allDataBackup ? (
+                    <Archive className="h-4 w-4" />
+                  ) : (
+                    <Lock className="h-4 w-4" />
+                  )}
+                </span>
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-[#0D0E10] truncate">
                     {isExportingAll ? 'Exporting...' : 'All-Data Excel'}
@@ -573,9 +606,11 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateToTab('automations')}
-              className="flex items-center gap-2.5 rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3 py-2.5 text-left hover:border-slate-300 hover:bg-white transition-colors cursor-pointer"
+              className="flex min-h-[54px] items-center gap-2.5 rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-2.5 text-left hover:border-emerald-200 hover:bg-white transition-all cursor-pointer"
             >
-              <Zap className="h-4 w-4 text-[#10B981] shrink-0" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#10B981]">
+                <Zap className="h-4 w-4" />
+              </span>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-[#0D0E10] truncate">Automations</p>
                 <p className="text-[10px] text-slate-500 truncate">Pledge &amp; EOD sweeps</p>
@@ -587,10 +622,12 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
               onClick={onOpenAiDrawer}
               className={`${
                 canIssueIncome && canExportAllData ? 'col-span-2 sm:col-span-3' : ''
-              } flex items-center justify-between gap-2.5 rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3.5 py-2.5 text-left hover:border-slate-300 hover:bg-white transition-colors cursor-pointer`}
+              } flex min-h-[48px] items-center justify-between gap-2.5 rounded-lg border border-slate-200 bg-[#F8FAFC] px-4 py-2 text-left hover:border-[#10B981] hover:bg-white transition-all cursor-pointer`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <Sparkles className="h-4 w-4 text-[#10B981] shrink-0" />
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0D0E10] text-[#D2F801]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                </span>
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-[#0D0E10] truncate">Ask Mandairy AI Ledger</p>
                   <p className="text-[10px] text-slate-500 truncate">
@@ -604,22 +641,24 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Consolidated Plan, Quota & Utsav Budget Card */}
-        <div className="rounded-[2px] border border-slate-200 bg-white p-5 lg:col-span-5 flex flex-col justify-between gap-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 flex flex-col justify-between gap-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <CreditCard className="h-4 w-4 text-[#0D0E10] shrink-0" />
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[#0D0E10]">
+                  <CreditCard className="h-4 w-4" />
+                </span>
                 <h2 className="text-sm font-bold text-[#0D0E10] truncate">
                   {planSummary.spec.name}
                 </h2>
               </div>
-              <span className="font-mono text-xs font-extrabold text-[#10B981] tabular-nums whitespace-nowrap">
+              <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-mono text-[11px] font-extrabold text-[#059669] tabular-nums whitespace-nowrap">
                 {remainingCredits} credits left
               </span>
             </div>
 
-            <div className="h-2 w-full bg-slate-100 overflow-hidden">
-              <div className="h-full bg-[#0D0E10]" style={{ width: `${creditPct}%` }} />
+            <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
+              <div className="h-full rounded-full bg-[#0D0E10]" style={{ width: `${creditPct}%` }} />
             </div>
 
             <p className="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
@@ -653,31 +692,31 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="text-slate-500">Vargani Goal</span>
                   <span className="font-mono font-bold text-[#0D0E10] tabular-nums">
                     {utsavBudgetGoal > 0 ? `${collectionPct}%` : '—'}
                   </span>
                 </div>
-                <div className="h-1.5 w-full bg-slate-100 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full bg-[#10B981]"
+                    className="h-full rounded-full bg-[#10B981]"
                     style={{ width: `${utsavBudgetGoal > 0 ? collectionPct : 0}%` }}
                   />
                 </div>
               </div>
 
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="text-slate-500">Budget Spent</span>
                   <span className="font-mono font-bold text-[#0D0E10] tabular-nums">
                     {utsavBudgetGoal > 0 ? `${expensePct}%` : '0%'}
                   </span>
                 </div>
-                <div className="h-1.5 w-full bg-slate-100 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className={`h-full ${expensePct > 90 ? 'bg-red-500' : 'bg-[#0D0E10]'}`}
+                    className={`h-full rounded-full ${expensePct > 90 ? 'bg-red-500' : 'bg-[#0D0E10]'}`}
                     style={{ width: `${utsavBudgetGoal > 0 ? expensePct : 0}%` }}
                   />
                 </div>
@@ -688,7 +727,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           <button
             type="button"
             onClick={() => onNavigateToTab('billing')}
-            className="w-full rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-3 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
+            className="w-full min-h-[42px] rounded-lg bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
           >
             {planSummary.planId === 'FREE' ? 'Upgrade Subscription & Unlock Features' : 'Manage Plan & Top-Up Credits'}
           </button>
@@ -697,7 +736,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
       {/* Row 2: Dual-Axis Vargani Inflow vs. Utsav Spend Breakdown (8 cols) + Collection Sources (4 cols) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-[2px] border border-slate-200 bg-white p-5 lg:col-span-8 min-w-0">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-8 min-w-0">
           <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-sm font-extrabold text-[#0D0E10] font-heading">
@@ -708,14 +747,14 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-col items-end gap-2">
+            <div className="flex flex-col sm:items-end gap-2">
               <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-600">
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <span className="h-2.5 w-2.5 rounded-[1px] bg-[#059669]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#059669]" />
                   Daily Vargani
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <span className="h-2.5 w-2.5 rounded-[1px] bg-[#EA580C]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#EA580C]" />
                   Cumulative Spend
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium">
@@ -725,13 +764,13 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-0.5 text-[11px]">
+                <div className="inline-flex items-center rounded-xl border border-slate-200 bg-[#F8FAFC] p-0.5 text-[11px]">
                   <button
                     type="button"
                     onClick={() => setChartStyle('combo')}
-                    className={`rounded-[1px] px-2.5 py-1 font-semibold transition-colors cursor-pointer ${
+                    className={`rounded-lg px-3 py-1 font-semibold transition-colors cursor-pointer ${
                       chartStyle === 'combo'
-                        ? 'bg-white text-[#0D0E10] border border-slate-200'
+                        ? 'bg-white text-[#0D0E10] shadow-2xs border border-slate-200'
                         : 'text-slate-500 hover:text-[#0D0E10]'
                     }`}
                   >
@@ -749,9 +788,9 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                       }
                       setChartStyle('category');
                     }}
-                    className={`inline-flex items-center gap-1 rounded-[1px] px-2.5 py-1 font-semibold transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1 rounded-xl px-3 py-1 font-semibold transition-colors cursor-pointer ${
                       chartStyle === 'category'
-                        ? 'bg-white text-[#0D0E10] border border-slate-200'
+                        ? 'bg-white text-[#0D0E10] shadow-2xs border border-slate-200'
                         : 'text-slate-500 hover:text-[#0D0E10]'
                     }`}
                   >
@@ -762,7 +801,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                   </button>
                 </div>
 
-                <div className="inline-flex items-center rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-0.5 text-[11px]">
+                <div className="inline-flex items-center rounded-xl border border-slate-200 bg-[#F8FAFC] p-0.5 text-[11px]">
                   {(
                     [
                       { id: 'ALL', label: 'All' },
@@ -774,7 +813,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                       key={item.id}
                       type="button"
                       onClick={() => setChartRange(item.id)}
-                      className={`rounded-[1px] px-2 py-1 font-semibold transition-colors cursor-pointer ${
+                      className={`rounded-lg px-2.5 py-1 font-semibold transition-colors cursor-pointer ${
                         chartRange === item.id
                           ? 'bg-[#0D0E10] text-[#D2F801]'
                           : 'text-slate-500 hover:text-[#0D0E10]'
@@ -788,7 +827,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                 <button
                   type="button"
                   onClick={handleExportExcel}
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5 text-[#10B981]" />
                   <span>{entitlements.styledExcel ? 'Export Excel (.xls)' : 'Export CSV (FREE)'}</span>
@@ -798,7 +837,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           </div>
 
           {/* Window Summary Metric Strip */}
-          <div className="mt-4 grid grid-cols-3 gap-3 border border-slate-100 bg-[#F8FAFC] px-4 py-2.5 text-xs">
+          <div className="mt-4 grid grid-cols-3 gap-3 rounded-xl border border-slate-100 bg-[#F8FAFC] px-4 py-3 text-xs">
             <div>
               <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Window Inflow
@@ -859,14 +898,14 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                       contentStyle={{
                         backgroundColor: '#FFFFFF',
                         color: '#0D0E10',
-                        borderRadius: '2px',
+                        borderRadius: '5px',
                         border: '1px solid #E2E8F0',
                         boxShadow: '0 8px 20px -4px rgba(13,14,16,0.12)',
                         fontSize: '12px',
                         fontWeight: 600,
                       }}
                     />
-                    <Bar dataKey="amount" name="Collected" fill="url(#dashCategoryBar)" radius={[2, 2, 0, 0]} barSize={38} />
+                    <Bar dataKey="amount" name="Collected" fill="url(#dashCategoryBar)" radius={[3, 3, 0, 0]} barSize={38} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
@@ -917,7 +956,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                       const pt = payload[0]?.payload;
                       if (!pt) return null;
                       return (
-                        <div className="rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs shadow-lg">
+                        <div className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs shadow-lg">
                           <span className="font-bold text-[#0D0E10]">{pt.dayLabel}:</span>{' '}
                           <span className="font-mono font-bold text-[#059669]">
                             +₹{Number(pt.income || 0).toLocaleString('en-IN')} collected
@@ -969,7 +1008,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Collection Sources */}
-        <div className="rounded-[2px] border border-slate-200 bg-white p-5 lg:col-span-4 flex flex-col justify-between">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-4">
               <h2 className="text-sm font-bold text-[#0D0E10]">Collection Sources</h2>
@@ -989,9 +1028,9 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                           ₹{num.toLocaleString('en-IN')}
                         </span>
                       </div>
-                      <div className="h-1.5 w-full rounded-none bg-slate-100 overflow-hidden">
+                      <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                         <div
-                          className="h-full rounded-none bg-[#10B981]"
+                          className="h-full rounded-full bg-[#10B981]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -1021,7 +1060,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
 
       {/* Row 3: 12-Col Split -> Transactions (8 cols) + Recent Donors (4 cols) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-[2px] border border-slate-200 bg-white p-5 lg:col-span-8 min-w-0">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-8 min-w-0">
           <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-sm font-bold text-[#0D0E10]">Transactions</h2>
@@ -1032,9 +1071,9 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateToTab('entries')}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500 hover:text-[#0D0E10] whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-[#FAFAFA] px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-[#0D0E10] whitespace-nowrap cursor-pointer"
             >
-              <span>See All Transactions</span>
+              <span>See All</span>
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -1049,9 +1088,9 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                     key={tx.id}
                     className="grid grid-cols-12 items-center gap-3 py-3.5 text-xs hover:bg-slate-50/70 transition-colors"
                   >
-                    <div className="col-span-3 sm:col-span-2">
+                    <div className="col-span-4 sm:col-span-2">
                       <span
-                        className={`inline-block rounded-[2px] px-2 py-0.5 text-[11px] font-semibold ${
+                        className={`inline-block rounded-lg px-2.5 py-0.5 text-[11px] font-semibold ${
                           isVoid
                             ? 'bg-red-50 text-red-700'
                             : isIncome
@@ -1063,7 +1102,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                       </span>
                     </div>
 
-                    <div className="col-span-5 sm:col-span-4 min-w-0">
+                    <div className="col-span-4 sm:col-span-4 min-w-0">
                       <p className="font-semibold text-[#0D0E10] truncate">
                         {tx.donorName || tx.vendorName || 'General Entry'}
                       </p>
@@ -1095,7 +1134,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                           type="button"
                           id={`btn-view-rcpt-${tx.receiptId}`}
                           onClick={() => onViewReceipt(tx.receiptId!)}
-                          className="text-xs font-bold text-[#0D0E10] hover:text-[#10B981] hover:underline cursor-pointer"
+                          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-[#0D0E10] hover:border-[#10B981] hover:text-[#10B981] cursor-pointer"
                         >
                           View
                         </button>
@@ -1115,7 +1154,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         </div>
 
         {/* Recent Donors Card */}
-        <div className="rounded-[2px] border border-slate-200 bg-white p-5 lg:col-span-4 flex flex-col justify-between">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-4 flex flex-col justify-between">
           <div>
             <div className="pb-4 border-b border-slate-100">
               <h2 className="text-sm font-bold text-[#0D0E10]">Recent Donors</h2>
@@ -1132,7 +1171,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
                     className="flex items-center justify-between gap-3 py-3 text-xs"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-[2px] bg-[#0D0E10] text-xs font-bold text-[#D2F801] shrink-0">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0D0E10] text-xs font-bold text-[#D2F801] shrink-0">
                         {donor.fullName
                           .split(' ')
                           .slice(0, 2)
@@ -1169,7 +1208,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           <button
             type="button"
             onClick={() => onNavigateToTab('donors')}
-            className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500 hover:text-[#0D0E10] cursor-pointer"
+            className="mt-4 inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-[#FAFAFA] px-4 py-2 text-[11px] font-bold text-slate-700 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
           >
             <span>See All Donors</span>
             <ChevronRight className="h-3.5 w-3.5" />

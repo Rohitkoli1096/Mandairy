@@ -287,7 +287,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
 
   if (isLoading && !reportData) {
     return (
-      <div className="rounded-[2px] border border-slate-200 bg-white p-12">
+      <div className="rounded-3xl border border-slate-200 bg-white p-12 shadow-xs">
         <MandairyLogoLoader
           size="lg"
           label="Compiling Financial Audit Reports..."
@@ -309,7 +309,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
       )}
 
       {/* Top Action Header */}
-      <div className="rounded-[2px] border border-slate-200 bg-white px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="rounded-3xl border border-slate-200 bg-white px-5 py-5 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
         <div>
           <h2 className="text-lg sm:text-xl font-extrabold text-[#0D0E10] font-heading tracking-tight">
             Hisab &amp; Financial Audit Reports
@@ -324,7 +324,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
             value={selectedUtsavId}
             onChange={(e) => setSelectedUtsavId(e.target.value)}
             aria-label="Select Festival Report Scope"
-            className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#0D0E10] focus:outline-none focus:border-[#0D0E10] cursor-pointer"
+            className="min-h-[40px] rounded-lg border border-slate-200 bg-[#F8FAFC] px-4 py-2 text-xs font-semibold text-[#0D0E10] focus:outline-none focus:border-[#0D0E10] cursor-pointer"
           >
             {utsavs.map((u) => (
               <option key={u.id} value={u.id}>
@@ -336,7 +336,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
           <button
             type="button"
             onClick={handleExportStyledExcel}
-            className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer transition-colors whitespace-nowrap"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer transition-colors whitespace-nowrap"
           >
             <FileSpreadsheet className="h-3.5 w-3.5 text-[#10B981]" />
             <span>{entitlements.styledExcel ? 'Export Excel' : 'Export CSV'}</span>
@@ -345,7 +345,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
           <button
             type="button"
             onClick={handleExportPdf}
-            className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer transition-colors whitespace-nowrap"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer transition-colors whitespace-nowrap shadow-xs"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Audit PDF</span>
@@ -357,7 +357,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
               id="btn-reports-export-all"
               onClick={handleDownloadAllData}
               disabled={isExportingAll}
-              className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3.5 py-2 text-xs font-bold cursor-pointer transition-colors disabled:opacity-50 whitespace-nowrap ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-bold cursor-pointer transition-colors disabled:opacity-50 whitespace-nowrap ${
                 entitlements.allDataBackup
                   ? 'border-[#0D0E10] bg-[#0D0E10] text-[#D2F801] hover:bg-black'
                   : 'border-slate-300 bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -382,7 +382,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
 
       {exportStatus && (
         <div
-          className={`flex items-center justify-between rounded-[2px] border px-4 py-2.5 text-xs font-semibold ${
+          className={`flex items-center justify-between rounded-2xl border px-4 py-3 text-xs font-semibold ${
             exportStatus.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
               : 'border-red-200 bg-red-50 text-red-800'
@@ -399,9 +399,9 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
         </div>
       )}
 
-      {/* Icon-Above-Label Segmented Report View Switcher */}
-      <div className="rounded-[2px] border border-slate-200 bg-white px-4 py-3 flex justify-center overflow-x-auto">
-        <div className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-1">
+      {/* Segmented Report View Switcher */}
+      <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 flex justify-start sm:justify-center overflow-x-auto no-scrollbar">
+        <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-1">
           {(
             [
               { id: 'overview', label: 'Charts Overview', icon: BarChart3 },
@@ -418,13 +418,13 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => setViewTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-1 rounded-[2px] px-4 py-2 text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap min-w-[108px] ${
+                className={`flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap min-h-[38px] ${
                   active
-                    ? 'bg-white text-[#0D0E10] border border-slate-200 shadow-xs'
+                    ? 'bg-[#0D0E10] text-white shadow-xs'
                     : 'text-slate-500 hover:text-[#0D0E10]'
                 }`}
               >
-                <Icon className={`h-4 w-4 ${active ? 'text-[#10B981]' : 'text-slate-400'}`} />
+                <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#D2F801]' : 'text-slate-400'}`} />
                 <span>{item.label}</span>
               </button>
             );
@@ -434,36 +434,42 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
 
       {/* 3 Summary KPIs */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-[2px] border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Total Collection (एकूण जमा)
             </span>
-            <TrendingUp className="h-4 w-4 text-[#10B981]" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-[#10B981]">
+              <TrendingUp className="h-4 w-4" />
+            </span>
           </div>
           <p className="mt-2 font-mono text-2xl font-extrabold text-[#0D0E10] tabular-nums">
             ₹{totalIncome.toLocaleString('en-IN')}
           </p>
         </div>
 
-        <div className="rounded-[2px] border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Total Expenses (एकूण खर्च)
             </span>
-            <TrendingDown className="h-4 w-4 text-red-500" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-50 text-red-500">
+              <TrendingDown className="h-4 w-4" />
+            </span>
           </div>
           <p className="mt-2 font-mono text-2xl font-extrabold text-[#0D0E10] tabular-nums">
             ₹{totalExpense.toLocaleString('en-IN')}
           </p>
         </div>
 
-        <div className="rounded-[2px] border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Net Surplus / शिल्लक
             </span>
-            <Wallet className="h-4 w-4 text-[#10B981]" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0D0E10] text-[#D2F801]">
+              <Wallet className="h-4 w-4" />
+            </span>
           </div>
           <p className="mt-2 font-mono text-2xl font-extrabold text-[#10B981] tabular-nums">
             ₹{netBalance.toLocaleString('en-IN')}
@@ -474,7 +480,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
       {/* VIEW 1: Overview Charts */}
       {viewTab === 'overview' && (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <div className="rounded-[2px] border border-slate-200 bg-white p-5">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
             <h3 className="text-sm font-extrabold text-[#0D0E10] font-heading border-b border-slate-100 pb-3">
               Collection Sources (जमा विभागणी)
             </h3>
@@ -488,7 +494,9 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
                       nameKey="head"
                       cx="50%"
                       cy="50%"
+                      innerRadius={45}
                       outerRadius={80}
+                      paddingAngle={2}
                       label={({ name, percent }: any) => `${String(name).split(' ')[0]} ${(percent * 100).toFixed(0)}%`}
                       labelLine={false}
                     >
@@ -500,7 +508,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
                       contentStyle={{
                         backgroundColor: '#0D0E10',
                         border: 'none',
-                        borderRadius: '2px',
+                        borderRadius: '5px',
                         color: '#FFFFFF',
                         fontSize: '12px',
                       }}
@@ -517,7 +525,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
             </div>
           </div>
 
-          <div className="rounded-[2px] border border-slate-200 bg-white p-5">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
             <h3 className="text-sm font-extrabold text-[#0D0E10] font-heading border-b border-slate-100 pb-3">
               Expenditure by Category (खर्च विभागणी)
             </h3>
@@ -546,14 +554,14 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
                       contentStyle={{
                         backgroundColor: '#0D0E10',
                         border: 'none',
-                        borderRadius: '2px',
+                        borderRadius: '5px',
                         color: '#FFFFFF',
                         fontSize: '12px',
                       }}
                       itemStyle={{ color: '#FFFFFF' }}
                       formatter={(val: number) => [`₹${val.toLocaleString('en-IN')}`, 'Expense']}
                     />
-                    <Bar dataKey="amount" fill="#0D0E10" radius={[0, 0, 0, 0]} />
+                    <Bar dataKey="amount" fill="#0D0E10" radius={[0, 3, 3, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
@@ -568,7 +576,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
 
       {/* VIEW 2 & 3: Income or Expense Structured Table */}
       {(viewTab === 'income' || viewTab === 'expense') && (
-        <div className="rounded-[2px] border border-slate-200 bg-white overflow-hidden">
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
           <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#0D0E10] font-heading">
               {viewTab === 'income' ? 'Income Heads Breakdown (जमा विभागणी)' : 'Expenditure Heads Breakdown (खर्च विभागणी)'}
@@ -594,9 +602,9 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
                     <td className="py-3 pl-5 pr-3 font-mono text-slate-400 tabular-nums">{idx + 1}</td>
                     <td className="py-3 px-3 font-bold text-[#0D0E10]">{row.head}</td>
                     <td className="py-3 px-3 w-52">
-                      <div className="h-2 w-full bg-slate-100 overflow-hidden">
+                      <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
                         <div
-                          className={`h-full ${viewTab === 'income' ? 'bg-[#10B981]' : 'bg-[#0D0E10]'}`}
+                          className={`h-full rounded-full ${viewTab === 'income' ? 'bg-[#10B981]' : 'bg-[#0D0E10]'}`}
                           style={{ width: `${row.percentage}%` }}
                         />
                       </div>
@@ -624,7 +632,7 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
 
       {/* VIEW 4: Collector Tally */}
       {viewTab === 'collectors' && (
-        <div className="rounded-[2px] border border-slate-200 bg-white overflow-hidden">
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
           <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#0D0E10] font-heading">
               Collector / Karyakarta Collection Leaderboard
@@ -678,14 +686,14 @@ export const ReportCenter: React.FC<ReportCenterProps> = ({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Print Formal Sheet</span>
             </button>
           </div>
 
-          <div className="mx-auto max-w-4xl border-2 border-[#0D0E10] bg-white p-6 sm:p-8 text-xs text-[#0D0E10]">
+          <div className="mx-auto max-w-4xl rounded-2xl border-2 border-[#0D0E10] bg-white p-6 sm:p-8 text-xs text-[#0D0E10]">
             {/* Formal Document Header */}
             <div className="border-b-2 border-[#0D0E10] pb-4 text-center">
               <h3 className="font-heading text-lg sm:text-xl font-extrabold uppercase tracking-tight">

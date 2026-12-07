@@ -990,23 +990,23 @@ export const AuthPage: React.FC = () => {
                         </div>
 
                         {/* Dual-Axis Vargani Inflow vs. Utsav Spend Preview */}
-                        <div className="rounded-[2px] border border-slate-200 bg-white p-3">
+                        <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
                           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] mb-2">
                             <span className="font-bold text-[#0D0E10]">Vargani Inflow vs. Utsav Spend Breakdown</span>
                             <div className="flex items-center gap-3 text-[10px] text-slate-500">
                               <span className="inline-flex items-center gap-1">
-                                <span className="h-2 w-2 bg-[#059669]" />
+                                <span className="h-2 w-2 rounded-full bg-[#059669]" />
                                 Vargani
                               </span>
                               <span className="inline-flex items-center gap-1">
-                                <span className="h-2 w-2 bg-[#EA580C]" />
+                                <span className="h-2 w-2 rounded-full bg-[#EA580C]" />
                                 Spend
                               </span>
                               <span className="hidden sm:inline font-mono text-slate-400">Ganeshotsav 2026</span>
                             </div>
                           </div>
                           <div className="relative">
-                            <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2 py-0.5 text-[10px] shadow-2xs">
+                            <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-[#F8FAFC] px-2.5 py-0.5 text-[10px] shadow-2xs">
                               <span className="font-bold text-[#0D0E10]">Day 10:</span>
                               <span className="font-mono font-bold text-[#059669]">+₹14,500 collected</span>
                               <span className="text-slate-300">•</span>
@@ -1161,10 +1161,10 @@ export const AuthPage: React.FC = () => {
           </div>
 
           {/* Interactive Autopilot Workflow Showcase Split */}
-          <div className="rounded-[2px] border border-slate-200 bg-white/95 backdrop-blur-xs p-5 sm:p-8 shadow-xs">
+          <div className="rounded-3xl border border-slate-200 bg-white/95 backdrop-blur-xs p-5 sm:p-8 shadow-xs">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
               <div className="lg:col-span-5 space-y-4">
-                <div className="overflow-hidden rounded-[2px] border border-slate-200 bg-[#F8FAFC]">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC]">
                   <img
                     src={autopilotWorkflowImg}
                     alt="Automated Mandal UPI QR to Receipt Sealing and Excel Ledger Pipeline"
@@ -1226,10 +1226,10 @@ export const AuthPage: React.FC = () => {
                     return (
                       <div
                         key={rule.key}
-                        className="flex flex-col justify-between gap-3 rounded-[2px] border border-slate-200 bg-[#FAFAFC] p-3.5"
+                        className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-[#FAFAFC] p-3.5"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="bg-[#0D0E10] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#D2F801]">
+                          <span className="rounded-lg bg-[#0D0E10] px-2.5 py-0.5 font-mono text-[9px] font-bold text-[#D2F801]">
                             {rule.tier}
                           </span>
                           <button
@@ -1243,13 +1243,13 @@ export const AuthPage: React.FC = () => {
                                 [rule.key]: !prev[rule.key],
                               }))
                             }
-                            className={`flex h-6 w-11 shrink-0 items-center rounded-[2px] border p-0.5 transition-colors cursor-pointer ${
+                            className={`flex h-6 w-11 shrink-0 items-center rounded-full border p-0.5 transition-colors cursor-pointer ${
                               isOn
                                 ? 'bg-[#D2F801] border-[#BFE200] justify-end'
                                 : 'bg-slate-200 border-slate-300 justify-start'
                             }`}
                           >
-                            <span className="h-4 w-4 bg-[#0D0E10]" />
+                            <span className="h-4 w-4 rounded-full bg-[#0D0E10]" />
                           </button>
                         </div>
                         <div className="min-w-0">
@@ -1267,21 +1267,21 @@ export const AuthPage: React.FC = () => {
           {/* Bento Row 1: 3 Equal Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Card 1: Interactive Instant Receipts Autopilot Switch */}
-            <div className="rounded-[2px] border border-slate-200 bg-white p-6 flex flex-col justify-between transition-colors hover:border-slate-300">
-              <div className="h-36 flex flex-col items-center justify-center gap-3 rounded-[2px] bg-[#F8FAFC] border border-slate-100">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between transition-colors hover:border-slate-300">
+              <div className="h-36 flex flex-col items-center justify-center gap-3 rounded-xl bg-[#F8FAFC] border border-slate-100">
                 <button
                   type="button"
                   role="switch"
                   aria-checked={autopilotEnabled}
                   aria-label="Toggle instant receipt autopilot"
                   onClick={() => setAutopilotEnabled((prev) => !prev)}
-                  className={`flex items-center rounded-[2px] p-1.5 w-32 border transition-all duration-200 cursor-pointer ${
+                  className={`flex items-center rounded-full p-1.5 w-32 border transition-all duration-200 cursor-pointer ${
                     autopilotEnabled
                       ? 'bg-[#D2F801] border-[#BFE200] justify-end shadow-xs'
                       : 'bg-slate-200 border-slate-300 justify-start'
                   }`}
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-[1px] bg-white text-[#0D0E10] shadow-xs">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0D0E10] shadow-xs">
                     <Sparkles className="h-5 w-5" />
                   </div>
                 </button>
@@ -1298,9 +1298,9 @@ export const AuthPage: React.FC = () => {
             </div>
 
             {/* Card 2: Audit Traceability */}
-            <div className="rounded-[2px] border border-slate-200 bg-white p-6 flex flex-col justify-between">
-              <div className="h-36 flex flex-col justify-center gap-2 rounded-[2px] bg-[#F8FAFC] border border-slate-100 px-5">
-                <div className="rounded-[2px] border border-slate-200 bg-white p-3 space-y-2 shadow-2xs">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between">
+              <div className="h-36 flex flex-col justify-center gap-2 rounded-xl bg-[#F8FAFC] border border-slate-100 px-5">
+                <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-2 shadow-2xs">
                   <p className="text-[10px] font-semibold text-slate-400">Verified Entry</p>
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-[#0D0E10]">Ramesh Kulkarni</span>
@@ -1321,10 +1321,10 @@ export const AuthPage: React.FC = () => {
             </div>
 
             {/* Card 3: Pro Styled Excel & Smart Alerts */}
-            <div className="rounded-[2px] border border-slate-200 bg-white p-6 flex flex-col justify-between">
-              <div className="h-36 flex items-center justify-center rounded-[2px] bg-[#F8FAFC] border border-slate-100 px-4">
-                <div className="flex items-center gap-3 rounded-[2px] border border-slate-200 bg-white px-4 py-3 shadow-2xs w-full max-w-[240px]">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-[2px] bg-[#0D0E10] text-[#D2F801] shrink-0">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between">
+              <div className="h-36 flex items-center justify-center rounded-xl bg-[#F8FAFC] border border-slate-100 px-4">
+                <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-2xs w-full max-w-[240px]">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0D0E10] text-[#D2F801] shrink-0">
                     <FileSpreadsheet className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
@@ -1345,8 +1345,8 @@ export const AuthPage: React.FC = () => {
           {/* Bento Row 2: 2 Equal Wide Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Wide Card 1: Committee Collaboration */}
-            <div className="rounded-[2px] border border-slate-200 bg-white p-6 flex flex-col justify-between">
-              <div className="rounded-[2px] border border-slate-100 bg-[#F8FAFC] p-4 space-y-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between">
+              <div className="rounded-xl border border-slate-100 bg-[#F8FAFC] p-4 space-y-2">
                 {[
                   { name: 'Suresh Patil', role: 'President · Owner', badge: 'Full Access' },
                   { name: 'Ramesh Kulkarni', role: 'Treasurer · Khajindar', badge: 'Approvals & Billing' },
@@ -1354,13 +1354,13 @@ export const AuthPage: React.FC = () => {
                 ].map((member) => (
                   <div
                     key={member.name}
-                    className="flex items-center justify-between rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs"
+                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs"
                   >
                     <div>
                       <p className="font-semibold text-[#0D0E10]">{member.name}</p>
                       <p className="text-[10px] text-slate-400">{member.role}</p>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-600">{member.badge}</span>
+                    <span className="rounded-lg bg-[#F8FAFC] px-2.5 py-0.5 text-[10px] font-semibold text-slate-600">{member.badge}</span>
                   </div>
                 ))}
               </div>
@@ -1373,18 +1373,18 @@ export const AuthPage: React.FC = () => {
             </div>
 
             {/* Wide Card 2: Commitment-Free Credits */}
-            <div className="rounded-[2px] border border-slate-200 bg-white p-6 flex flex-col justify-between">
-              <div className="h-44 flex items-center justify-center rounded-[2px] border border-slate-100 bg-[#F8FAFC]">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between">
+              <div className="h-44 flex items-center justify-center rounded-xl border border-slate-100 bg-[#F8FAFC]">
                 <div className="grid grid-cols-3 gap-3 text-center">
-                  <div className="rounded-[2px] border border-slate-200 bg-white px-4 py-3">
+                  <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3">
                     <p className="font-mono text-lg font-extrabold text-[#0D0E10] tabular-nums">30</p>
                     <p className="text-[10px] text-slate-500">Free Start</p>
                   </div>
-                  <div className="rounded-[2px] border border-[#BFE200] bg-[#D2F801] px-4 py-3">
+                  <div className="rounded-2xl border border-[#BFE200] bg-[#D2F801] px-4 py-3">
                     <p className="font-mono text-lg font-extrabold text-[#0D0E10] tabular-nums">∞</p>
                     <p className="text-[10px] font-semibold text-[#0D0E10]">No Expiry</p>
                   </div>
-                  <div className="rounded-[2px] border border-slate-200 bg-white px-4 py-3">
+                  <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3">
                     <p className="font-mono text-lg font-extrabold text-[#10B981] tabular-nums">1:1</p>
                     <p className="text-[10px] text-slate-500">Atomic Credit</p>
                   </div>
@@ -1400,7 +1400,7 @@ export const AuthPage: React.FC = () => {
           </div>
 
           {/* Full-Width Dual-Axis Collection vs Cumulative Spend Breakdown Card */}
-          <div className="rounded-[2px] border border-slate-200 bg-white p-6 sm:p-8 shadow-2xs">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xs">
             <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
               <div>
                 <h3 className="text-base font-extrabold text-[#0D0E10] font-heading">
@@ -1414,11 +1414,11 @@ export const AuthPage: React.FC = () => {
               <div className="flex flex-col items-end gap-2">
                 <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-600">
                   <span className="inline-flex items-center gap-1.5 font-medium">
-                    <span className="h-2.5 w-2.5 bg-[#059669]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#059669]" />
                     Daily Vargani ({activeSeries.vargani})
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-medium">
-                    <span className="h-2.5 w-2.5 bg-[#EA580C]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#EA580C]" />
                     Cumulative Spend ({activeSeries.expenses})
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-medium">
@@ -1428,13 +1428,13 @@ export const AuthPage: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex items-center rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-0.5 text-[11px] font-semibold">
+                  <div className="inline-flex items-center rounded-xl border border-slate-200 bg-[#F8FAFC] p-1 text-[11px] font-semibold">
                     <button
                       type="button"
                       onClick={() => setLandingChartStyle('combo')}
-                      className={`rounded-[1px] px-2.5 py-1 transition-colors cursor-pointer ${
+                      className={`rounded-lg px-3 py-1 transition-colors cursor-pointer ${
                         landingChartStyle === 'combo'
-                          ? 'bg-white text-[#0D0E10] border border-slate-200'
+                          ? 'bg-white text-[#0D0E10] border border-slate-200 shadow-2xs'
                           : 'text-slate-500 hover:text-[#0D0E10]'
                       }`}
                     >
@@ -1443,9 +1443,9 @@ export const AuthPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setLandingChartStyle('category')}
-                      className={`rounded-[1px] px-2.5 py-1 transition-colors cursor-pointer ${
+                      className={`rounded-lg px-3 py-1 transition-colors cursor-pointer ${
                         landingChartStyle === 'category'
-                          ? 'bg-white text-[#0D0E10] border border-slate-200'
+                          ? 'bg-white text-[#0D0E10] border border-slate-200 shadow-2xs'
                           : 'text-slate-500 hover:text-[#0D0E10]'
                       }`}
                     >
@@ -1453,13 +1453,13 @@ export const AuthPage: React.FC = () => {
                     </button>
                   </div>
 
-                  <div className="inline-flex items-center rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-0.5 text-xs">
+                  <div className="inline-flex items-center rounded-xl border border-slate-200 bg-[#F8FAFC] p-1 text-xs">
                     {(['1W', '1M', '1Y', 'ALL'] as const).map((tf) => (
                       <button
                         key={tf}
                         type="button"
                         onClick={() => setChartTimeframe(tf)}
-                        className={`rounded-[1px] px-2.5 py-1 font-semibold transition-colors cursor-pointer ${
+                        className={`rounded-lg px-2.5 py-1 font-semibold transition-colors cursor-pointer ${
                           chartTimeframe === tf
                             ? 'bg-[#0D0E10] text-[#D2F801]'
                             : 'text-slate-500 hover:text-[#0D0E10]'
@@ -1518,7 +1518,7 @@ export const AuthPage: React.FC = () => {
                         const pt = payload[0]?.payload;
                         if (!pt) return null;
                         return (
-                          <div className="rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs shadow-lg">
+                          <div className="rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs shadow-lg">
                             <span className="font-bold text-[#0D0E10]">{pt.label}:</span>{' '}
                             <span className="font-mono font-bold text-[#059669]">
                               +₹{Number(pt.vargani || 0).toLocaleString('en-IN')} collected
@@ -1584,7 +1584,7 @@ export const AuthPage: React.FC = () => {
                       contentStyle={{
                         backgroundColor: '#FFFFFF',
                         border: '1px solid #E2E8F0',
-                        borderRadius: '2px',
+                        borderRadius: '5px',
                         color: '#0D0E10',
                         fontSize: '12px',
                       }}
@@ -1655,7 +1655,7 @@ export const AuthPage: React.FC = () => {
                         key={tpl.id}
                         type="button"
                         onClick={() => setShowcaseTemplate(tpl.id)}
-                        className={`rounded-[2px] border px-3 py-2.5 text-left transition-colors cursor-pointer ${
+                        className={`rounded-xl border px-3 py-2.5 text-left transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#0D0E10] border-[#0D0E10] text-white'
                             : 'bg-white border-slate-200 text-[#0D0E10] hover:bg-slate-50'
@@ -1672,7 +1672,7 @@ export const AuthPage: React.FC = () => {
               </div>
 
               {/* Interactive Donor Filename Preview */}
-              <div className="rounded-[2px] border border-slate-200 bg-white p-4 space-y-3">
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     Supporter Export Name
@@ -1683,7 +1683,7 @@ export const AuthPage: React.FC = () => {
                         key={name}
                         type="button"
                         onClick={() => setShowcaseDonor(name)}
-                        className={`rounded-[2px] px-2 py-0.5 text-[10px] font-bold cursor-pointer transition-colors ${
+                        className={`rounded-lg px-2.5 py-0.5 text-[10px] font-bold cursor-pointer transition-colors ${
                           showcaseDonor === name
                             ? 'bg-[#D2F801] text-[#0D0E10]'
                             : 'bg-[#F8FAFC] border border-slate-200 text-slate-600 hover:text-[#0D0E10]'
@@ -1695,7 +1695,7 @@ export const AuthPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-xs">
                   <span className="font-mono font-bold text-[#0D0E10] truncate">
                     {showcaseDonor.replace(/\s+/g, '_')}_MD-2026-0005.png / .pdf
                   </span>
@@ -1710,14 +1710,14 @@ export const AuthPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openAuth('REGISTER')}
-                  className="rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-4 py-2.5 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer"
+                  className="rounded-lg bg-[#D2F801] border border-[#BFE200] px-5 py-2.5 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer min-h-[40px]"
                 >
                   Try Live Receipt Center
                 </button>
                 <button
                   type="button"
                   onClick={() => openPublicPage('pricing')}
-                  className="rounded-[2px] border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 cursor-pointer min-h-[40px]"
                 >
                   Compare Templates
                 </button>
@@ -1727,7 +1727,7 @@ export const AuthPage: React.FC = () => {
             {/* Right Interactive Bilingual Receipt Surface with Mandairy App Logo */}
             <div className="lg:col-span-7">
               <div
-                className={`rounded-[2px] p-6 sm:p-8 shadow-[0_18px_50px_-15px_rgba(13,14,16,0.14)] transition-all ${
+                className={`overflow-hidden rounded-3xl p-6 sm:p-8 shadow-[0_18px_50px_-15px_rgba(13,14,16,0.14)] transition-all ${
                   showcaseTemplate === 'celebration'
                     ? 'border-2 border-[#D97706] bg-gradient-to-b from-[#FFF7ED] via-[#FFFDF7] to-white'
                     : showcaseTemplate === 'signature'
@@ -1746,7 +1746,7 @@ export const AuthPage: React.FC = () => {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 text-left">
-                      <MandairyLogo className="h-12 w-12 shrink-0 rounded-sm" />
+                      <MandairyLogo className="h-12 w-12 shrink-0 rounded-xl" />
                       <div>
                         <p
                           className={`text-[10px] font-bold uppercase tracking-widest ${
@@ -1773,7 +1773,7 @@ export const AuthPage: React.FC = () => {
                       </div>
                     </div>
                     <span
-                      className={`hidden sm:inline-block font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-1 border ${
+                      className={`hidden sm:inline-block rounded-lg font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 border ${
                         showcaseTemplate === 'signature'
                           ? 'border-amber-400/50 text-[#FBBF24]'
                           : 'border-slate-200 bg-white text-[#0D0E10]'
@@ -1807,7 +1807,7 @@ export const AuthPage: React.FC = () => {
                 </div>
 
                 <div
-                  className={`mt-4 rounded-[2px] border p-4 flex items-center justify-between gap-4 ${
+                  className={`mt-4 rounded-2xl border p-4 flex items-center justify-between gap-4 ${
                     showcaseTemplate === 'celebration'
                       ? 'border-amber-200 bg-amber-50/70'
                       : 'border-slate-200 bg-[#F8FAFC]'
@@ -1853,7 +1853,7 @@ export const AuthPage: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-2">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-[2px] bg-[#0D0E10] text-xs font-bold text-[#D2F801] shrink-0">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0D0E10] text-xs font-bold text-[#D2F801] shrink-0">
                 {activeTestimonial.initials}
               </div>
               <div>
@@ -1869,7 +1869,7 @@ export const AuthPage: React.FC = () => {
                 onClick={() =>
                   setTestimonialIdx((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
                 }
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -1877,7 +1877,7 @@ export const AuthPage: React.FC = () => {
                 type="button"
                 aria-label="Next story"
                 onClick={() => setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length)}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -1894,7 +1894,7 @@ export const AuthPage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 4: GETTING STARTED TAKES LESS THAN 2 MINUTES WITH BOXY GRID + ILLUSTRATED CARDS */}
+      {/* SECTION 4: GETTING STARTED TAKES LESS THAN 2 MINUTES WITH ILLUSTRATED CARDS */}
       <section className="w-full bg-[#FAFAFC] bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:44px_44px] py-20 border-b border-slate-200/80">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -1915,7 +1915,7 @@ export const AuthPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openAuth('REGISTER')}
-                  className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#0D0E10] px-4 py-2.5 text-xs font-bold text-[#D2F801] hover:bg-black cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0D0E10] px-5 py-2.5 text-xs font-bold text-[#D2F801] hover:bg-black cursor-pointer min-h-[40px]"
                 >
                   <span>Start Free Now</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -1923,7 +1923,7 @@ export const AuthPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openAuth('JOIN_CODE')}
-                  className="rounded-[2px] border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 cursor-pointer min-h-[40px]"
                 >
                   Join via Mandal Code
                 </button>
@@ -1935,8 +1935,8 @@ export const AuthPage: React.FC = () => {
 
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
               {/* Step 1 */}
-              <div className="rounded-[2px] border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-2xs">
-                <div className="overflow-hidden rounded-[2px] border border-slate-100 bg-[#EEF2FF]">
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-2xs">
+                <div className="overflow-hidden rounded-xl border border-slate-100 bg-[#EEF2FF]">
                   <img
                     src={stepRegisterMandalImg}
                     alt="Register your Mandal workspace"
@@ -1959,8 +1959,8 @@ export const AuthPage: React.FC = () => {
               </div>
 
               {/* Step 2 */}
-              <div className="rounded-[2px] border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-2xs">
-                <div className="overflow-hidden rounded-[2px] border border-slate-100 bg-[#FEF3C7]">
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-2xs">
+                <div className="overflow-hidden rounded-xl border border-slate-100 bg-[#FEF3C7]">
                   <img
                     src={stepReceiptTemplateImg}
                     alt="Pick official receipt template"
@@ -1983,8 +1983,8 @@ export const AuthPage: React.FC = () => {
               </div>
 
               {/* Step 3 */}
-              <div className="rounded-[2px] border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-2xs">
-                <div className="overflow-hidden rounded-[2px] border border-slate-100 bg-[#DCFCE7]">
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-2xs">
+                <div className="overflow-hidden rounded-xl border border-slate-100 bg-[#DCFCE7]">
                   <img
                     src={stepUpiQrImg}
                     alt="Issue UPI QR verified receipts"
@@ -2151,7 +2151,7 @@ export const AuthPage: React.FC = () => {
             </div>
             {/* Mobile Plan Matrix Switcher */}
             <div className="md:hidden p-4 space-y-3">
-              <div className="grid grid-cols-5 gap-1">
+              <div className="grid grid-cols-5 gap-1.5">
                 {PLAN_TIER_SPECS.map((tier) => {
                   const active = tier.id === mobileMatrixTier;
                   return (
@@ -2159,7 +2159,7 @@ export const AuthPage: React.FC = () => {
                       key={tier.id}
                       type="button"
                       onClick={() => setMobileMatrixTier(tier.id as any)}
-                      className={`rounded-[2px] border px-1 py-2 text-center transition-colors cursor-pointer ${
+                      className={`rounded-xl border px-1 py-2 text-center transition-colors cursor-pointer min-h-[42px] ${
                         active
                           ? 'border-[#0D0E10] bg-[#0D0E10] text-white'
                           : 'border-slate-200 bg-white text-slate-600'
@@ -2173,11 +2173,11 @@ export const AuthPage: React.FC = () => {
                   );
                 })}
               </div>
-              <div className="divide-y divide-slate-100 rounded-[2px] border border-slate-200 bg-white">
+              <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white overflow-hidden">
                 {FEATURE_DISTRIBUTION_MATRIX.map((row) => {
                   const val = row[mobileMatrixTier];
                   return (
-                    <div key={row.feature} className="flex items-center justify-between gap-3 px-3 py-2.5 text-xs">
+                    <div key={row.feature} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
                       <span className="font-semibold text-[#0D0E10] leading-snug">{row.feature}</span>
                       <span className="shrink-0">
                         {val === true ? (
@@ -2185,7 +2185,7 @@ export const AuthPage: React.FC = () => {
                         ) : val === false ? (
                           <span className="text-slate-300 font-bold">—</span>
                         ) : (
-                          <span className="rounded-[2px] bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-[#0D0E10]">
+                          <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-[#0D0E10]">
                             {val}
                           </span>
                         )}
@@ -2595,7 +2595,7 @@ export const AuthPage: React.FC = () => {
       {/* AUTH PORTAL MODAL (Sign In | New Mandal | Join with Code | Firebase Google OAuth) */}
       {isAuthModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0E10]/70 p-4 backdrop-blur-xs">
-          <div className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl overflow-hidden max-h-[95vh] flex flex-col">
+          <div className="relative w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl overflow-hidden max-h-[95vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div className="flex items-center gap-2.5">
                 <MandairyLogo className="h-11 w-11 shrink-0" />
@@ -2609,7 +2609,7 @@ export const AuthPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
+                className="rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -2810,7 +2810,7 @@ export const AuthPage: React.FC = () => {
 
               {authMode === 'RESET' && (
                 <div className="space-y-4 text-xs pt-1">
-                  <div className="border border-slate-200 bg-[#F8FAFC] p-3">
+                  <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
                     <p className="font-bold text-[#0D0E10]">Password Recovery &amp; Reset Link</p>
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       Trigger a reset verification link for your registered email or mobile, then update your password securely.

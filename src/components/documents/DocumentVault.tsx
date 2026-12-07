@@ -128,7 +128,7 @@ export const DocumentVault: React.FC<DocumentVaultProps> = ({ onNavigateToTab })
             <button
               type="button"
               onClick={() => onNavigateToTab('billing')}
-              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#0D0E10] px-4 py-2 text-xs font-bold text-[#D2F801] hover:bg-black cursor-pointer transition-colors"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0D0E10] px-4 py-2 text-xs font-bold text-[#D2F801] hover:bg-black cursor-pointer transition-colors"
             >
               <Lock className="h-3.5 w-3.5" />
               <span>Vault Full ({documents.length}/{entitlements.maxDocuments}) · Upgrade</span>
@@ -138,7 +138,7 @@ export const DocumentVault: React.FC<DocumentVaultProps> = ({ onNavigateToTab })
             <button
               type="button"
               onClick={() => setShowUploadModal(true)}
-              className="flex items-center gap-1.5 rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer transition-colors"
+              className="flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#D2F801] border border-[#BFE200] px-5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer transition-colors"
             >
               <Upload className="h-4 w-4" />
               <span>Upload Document / बिल</span>
@@ -148,9 +148,9 @@ export const DocumentVault: React.FC<DocumentVaultProps> = ({ onNavigateToTab })
       </div>
 
       {/* Vault Plan Storage Quota */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-slate-200 bg-white px-4 py-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs">
         <div className="flex items-center gap-3">
-          <span className="border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#0D0E10]">
+          <span className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#0D0E10]">
             {entitlements.planId} PLAN
           </span>
           <span className="text-slate-600">

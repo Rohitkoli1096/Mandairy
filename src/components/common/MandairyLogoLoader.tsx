@@ -14,7 +14,7 @@ export const MandairyLogo: React.FC<MandairyLogoProps> = ({
   if (hasError) {
     return (
       <span
-        className={`inline-flex items-center justify-center rounded-full bg-gradient-to-br from-[#1E3A8A] via-[#0D9488] to-[#F59E0B] font-heading font-extrabold text-white ${className}`}
+        className={`inline-flex items-center justify-center rounded-lg bg-gradient-to-br from-[#1E3A8A] via-[#0D9488] to-[#F59E0B] font-heading font-extrabold text-white ${className}`}
       >
         M
       </span>
@@ -146,7 +146,7 @@ export const MandairyLogoLoader: React.FC<MandairyLogoLoaderProps> = ({
   if (overlay) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 backdrop-blur-xs p-6">
-        <div className="rounded-[2px] border border-slate-200 bg-white px-8 py-6 shadow-xl">
+        <div className="rounded-3xl border border-slate-200 bg-white px-8 py-6 shadow-xl">
           {content}
         </div>
       </div>

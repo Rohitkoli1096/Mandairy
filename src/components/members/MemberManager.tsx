@@ -210,7 +210,7 @@ export const MemberManager: React.FC<MemberManagerProps> = ({ onNavigateToTab })
               <button
                 type="button"
                 onClick={() => onNavigateToTab('billing')}
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#0D0E10] px-4 py-2 text-xs font-bold text-[#D2F801] hover:bg-black transition-colors cursor-pointer"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#0D0E10] px-4 py-2 text-xs font-bold text-[#D2F801] hover:bg-black transition-colors cursor-pointer"
               >
                 <Lock className="h-3.5 w-3.5" />
                 <span>Seat Limit ({activeSeatCount}/{entitlements.maxMembers}) · Upgrade Plan</span>
@@ -224,7 +224,7 @@ export const MemberManager: React.FC<MemberManagerProps> = ({ onNavigateToTab })
                     setNewlyCreatedInvite(null);
                     setShowInviteModal(true);
                   }}
-                  className="inline-flex items-center gap-2 rounded-[2px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer"
                 >
                   <KeyRound className="h-4 w-4 text-[#10B981]" />
                   <span>Invite via Code / WhatsApp</span>
@@ -233,7 +233,7 @@ export const MemberManager: React.FC<MemberManagerProps> = ({ onNavigateToTab })
                 <button
                   type="button"
                   onClick={() => setShowAddModal(true)}
-                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#D2F801] border border-[#BFE200] px-5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer"
                 >
                   <UserPlus className="h-4 w-4" />
                   <span>Add Direct Member</span>
@@ -245,9 +245,9 @@ export const MemberManager: React.FC<MemberManagerProps> = ({ onNavigateToTab })
       </div>
 
       {/* Plan Seat Allocation Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-slate-200 bg-white px-4 py-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs">
         <div className="flex items-center gap-3">
-          <span className="border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#0D0E10]">
+          <span className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#0D0E10]">
             {entitlements.planId} PLAN
           </span>
           <span className="text-slate-600">
@@ -330,7 +330,7 @@ export const MemberManager: React.FC<MemberManagerProps> = ({ onNavigateToTab })
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-[2px] bg-[#0D0E10] font-bold text-[#D2F801] text-sm shrink-0">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0D0E10] font-bold text-[#D2F801] text-sm shrink-0">
                             {member.name.charAt(0)}
                           </div>
                           <div className="min-w-0">
@@ -446,21 +446,21 @@ export const MemberManager: React.FC<MemberManagerProps> = ({ onNavigateToTab })
                       return (
                         <div
                           key={invite.id}
-                          className="rounded-[2px] border border-slate-200 bg-[#FAFAFA] p-3.5 space-y-2.5"
+                          className="rounded-2xl border border-slate-200 bg-[#FAFAFA] p-4 space-y-3"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div>
                               <p className="font-mono text-sm font-extrabold text-[#0D0E10]">{invite.code}</p>
                               <div className="mt-1 flex flex-wrap items-center gap-1.5">
                                 <span
-                                  className={`rounded-[2px] px-2 py-0.5 text-[10px] font-bold uppercase ${
+                                  className={`rounded-lg px-2.5 py-0.5 text-[10px] font-bold uppercase ${
                                     ROLE_COLORS[invite.role] || 'bg-slate-100 text-slate-700'
                                   }`}
                                 >
                                   {invite.role}
                                 </span>
                                 <span
-                                  className={`rounded-[2px] px-2 py-0.5 text-[10px] font-bold ${
+                                  className={`rounded-lg px-2.5 py-0.5 text-[10px] font-bold ${
                                     isActiveInvite
                                       ? 'bg-emerald-50 text-emerald-700'
                                       : 'bg-slate-100 text-slate-500'
@@ -478,11 +478,11 @@ export const MemberManager: React.FC<MemberManagerProps> = ({ onNavigateToTab })
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2 border-t border-slate-200/80 pt-2">
+                          <div className="flex items-center gap-2 border-t border-slate-200/80 pt-2.5">
                             <button
                               type="button"
                               onClick={() => copyToClipboard(invite.code)}
-                              className="flex-1 min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-[#0D0E10] cursor-pointer"
+                              className="flex-1 min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#0D0E10] cursor-pointer"
                             >
                               <Copy className="h-3.5 w-3.5" />
                               <span>Copy</span>
@@ -491,7 +491,7 @@ export const MemberManager: React.FC<MemberManagerProps> = ({ onNavigateToTab })
                               href={`https://wa.me/?text=${whatsappMessage}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex-1 min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-[2px] border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800"
+                              className="flex-1 min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800"
                             >
                               <Share2 className="h-3.5 w-3.5" />
                               <span>WhatsApp</span>
@@ -504,7 +504,7 @@ export const MemberManager: React.FC<MemberManagerProps> = ({ onNavigateToTab })
                                     ? handleRevokeInvite(invite.id)
                                     : setConfirmRevokeId(invite.id)
                                 }
-                                className="min-h-[38px] rounded-[2px] border border-red-200 bg-white px-2.5 py-1.5 text-xs font-bold text-red-600 cursor-pointer"
+                                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-bold text-red-600 cursor-pointer"
                               >
                                 {confirmRevokeId === invite.id ? 'Confirm' : <Trash2 className="h-3.5 w-3.5" />}
                               </button>

@@ -338,7 +338,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
   return (
     <div className="space-y-5">
       {/* Page Action Header Strip */}
-      <div className="rounded-[2px] border border-slate-200 bg-white px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="rounded-3xl border border-slate-200 bg-white px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg sm:text-xl font-extrabold text-[#0D0E10] font-heading tracking-tight">
             Entries &amp; Receipts Ledger
@@ -354,7 +354,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
               id="btn-ledger-add-income"
               type="button"
               onClick={onOpenIncomeModal}
-              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-3.5 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
             >
               <PlusCircle className="h-3.5 w-3.5" />
               <span>Issue Receipt</span>
@@ -366,7 +366,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
               id="btn-ledger-add-expense"
               type="button"
               onClick={onOpenExpenseModal}
-              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#0D0E10] px-3.5 py-2 text-xs font-bold text-white hover:bg-black transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0D0E10] px-4 py-2 text-xs font-bold text-white hover:bg-black transition-colors cursor-pointer whitespace-nowrap"
             >
               <MinusCircle className="h-3.5 w-3.5 text-red-400" />
               <span>Add Expense</span>
@@ -378,7 +378,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
               id="btn-ledger-add-pending"
               type="button"
               onClick={onOpenPendingModal}
-              className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Clock className="h-3.5 w-3.5 text-amber-600" />
               <span>Add Pledge</span>
@@ -388,7 +388,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
           <button
             type="button"
             onClick={handleExportActiveExcel}
-            className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
           >
             <FileSpreadsheet className="h-3.5 w-3.5 text-[#10B981]" />
             <span>{entitlements.styledExcel ? 'Export Excel' : 'Export CSV'}</span>
@@ -397,7 +397,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
       </div>
 
       {actionError && (
-        <div className="flex items-center justify-between rounded-[2px] border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
+        <div className="flex items-center justify-between rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">
           <span>{actionError}</span>
           <button
             type="button"
@@ -410,22 +410,22 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
       )}
 
       {/* Unified Filter, Inline Summary & Segmented Sub-Nav Bar */}
-      <div className="rounded-[2px] border border-slate-200 bg-white">
+      <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
         <div className="p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center border-b border-slate-100">
           <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search donor, receipt #, mobile, vendor..."
-              className="w-full rounded-[2px] border border-slate-200 bg-[#F8FAFC] pl-9 pr-8 py-2 text-xs font-medium text-[#0D0E10] placeholder:text-slate-400 focus:border-[#0D0E10] focus:bg-white focus:outline-none"
+              className="w-full min-h-[40px] rounded-xl border border-slate-200 bg-[#F8FAFC] pl-9.5 pr-8 py-2 text-xs font-medium text-[#0D0E10] placeholder:text-slate-400 focus:border-[#0D0E10] focus:bg-white focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-2.5 text-slate-400 hover:text-[#0D0E10] cursor-pointer"
+                className="absolute right-3 top-2.5 text-slate-400 hover:text-[#0D0E10] cursor-pointer"
                 aria-label="Clear search"
               >
                 <X className="h-3.5 w-3.5" />
@@ -438,7 +438,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
               value={selectedMode}
               onChange={(e) => setSelectedMode(e.target.value)}
               aria-label="Filter by payment mode"
-              className="w-full rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none cursor-pointer"
+              className="w-full min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none cursor-pointer"
             >
               <option value="ALL">Mode: All Payment Modes</option>
               <option value={PaymentMode.CASH}>Cash (रोख)</option>
@@ -448,41 +448,39 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
             </select>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="grid grid-cols-2 gap-2.5 md:col-span-4">
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
               aria-label="Filter by entry status"
-              className="w-full rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none cursor-pointer"
+              className="w-full min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none cursor-pointer"
             >
               <option value="ALL">Status: All</option>
               <option value="ACTIVE">Active / Pending</option>
               <option value="VOID">Voided / Closed</option>
             </select>
-          </div>
 
-          <div className="md:col-span-2">
             <select
               value={pageSize}
               onChange={(e) => setPageSize(Number(e.target.value))}
               aria-label="Rows per page"
-              className="w-full rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none cursor-pointer tabular-nums"
+              className="w-full min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none cursor-pointer tabular-nums"
             >
-              <option value={15}>Show 15 rows</option>
-              <option value={25}>Show 25 rows</option>
-              <option value={50}>Show 50 rows</option>
-              <option value={250}>Show 250 rows</option>
+              <option value={15}>15 rows</option>
+              <option value={25}>25 rows</option>
+              <option value={50}>50 rows</option>
+              <option value={250}>250 rows</option>
             </select>
           </div>
         </div>
 
         {/* Inline Summary & Segmented Ledger Switcher */}
         <div className="px-4 py-3 bg-[#FAFAFA] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="inline-flex flex-wrap items-center rounded-[2px] border border-slate-200 bg-white p-0.5 gap-0.5">
+          <div className="inline-flex flex-wrap items-center rounded-xl border border-slate-200 bg-white p-1 gap-1">
             <button
               type="button"
               onClick={() => setActiveTab('income')}
-              className={`inline-flex items-center gap-1.5 rounded-[1px] px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'income'
                   ? 'bg-[#0D0E10] text-white'
                   : 'text-slate-600 hover:text-[#0D0E10]'
@@ -496,7 +494,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('expense')}
-              className={`inline-flex items-center gap-1.5 rounded-[1px] px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'expense'
                   ? 'bg-[#0D0E10] text-white'
                   : 'text-slate-600 hover:text-[#0D0E10]'
@@ -510,7 +508,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('pending')}
-              className={`inline-flex items-center gap-1.5 rounded-[1px] px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'pending'
                   ? 'bg-[#0D0E10] text-white'
                   : 'text-slate-600 hover:text-[#0D0E10]'
@@ -544,15 +542,15 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
       </div>
 
       {isLoading && (
-        <div className="rounded-[2px] border border-slate-200 bg-white p-10">
+        <div className="rounded-2xl border border-slate-200 bg-white p-10">
           <MandairyLogoLoader size="sm" label="Loading ledger entries..." />
         </div>
       )}
 
       {/* TAB 1: Income Table & Mobile Cards */}
       {!isLoading && activeTab === 'income' && (
-        <div className="rounded-[2px] border border-slate-200 bg-white overflow-hidden">
-          <div className="md:hidden p-3.5 space-y-3 max-h-[58vh] overflow-y-auto">
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="md:hidden p-3.5 space-y-3 max-h-[60vh] overflow-y-auto">
             {pagedIncome.length === 0 ? (
               <p className="py-8 text-center text-xs text-slate-400">
                 No income records matching criteria.
@@ -563,21 +561,26 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                 return (
                   <div
                     key={tx.id}
-                    className={`rounded-[2px] border border-slate-200 p-3.5 space-y-2.5 ${
+                    className={`rounded-2xl border border-slate-200 p-4 space-y-3 ${
                       isVoid ? 'bg-red-50/40 opacity-70' : 'bg-[#FAFAFA]'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <span className="font-mono text-[10px] font-bold text-slate-500">
-                          {tx.receiptNumber || 'N/A'} · {new Date(tx.date).toLocaleDateString('en-IN')}
-                        </span>
-                        <p className={`text-sm font-extrabold truncate ${isVoid ? 'line-through text-slate-400' : 'text-[#0D0E10]'}`}>
-                          {tx.donorName}
-                        </p>
-                        <p className="text-[11px] text-slate-500 truncate">
-                          {tx.head} · {tx.paymentMode} {tx.collectorName ? `· ${tx.collectorName}` : ''}
-                        </p>
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white border border-slate-200 text-xs font-bold text-[#0D0E10]">
+                          {getInitials(tx.donorName)}
+                        </div>
+                        <div className="min-w-0">
+                          <span className="font-mono text-[10px] font-bold text-slate-500">
+                            {tx.receiptNumber || 'N/A'} · {new Date(tx.date).toLocaleDateString('en-IN')}
+                          </span>
+                          <p className={`text-sm font-extrabold truncate ${isVoid ? 'line-through text-slate-400' : 'text-[#0D0E10]'}`}>
+                            {tx.donorName}
+                          </p>
+                          <p className="text-[11px] text-slate-500 truncate">
+                            {tx.head} · {tx.paymentMode} {tx.collectorName ? `· ${tx.collectorName}` : ''}
+                          </p>
+                        </div>
                       </div>
                       <p className={`text-base font-extrabold tabular-nums shrink-0 ${isVoid ? 'line-through text-slate-400' : 'text-[#10B981]'}`}>
                         ₹{tx.amount.toLocaleString('en-IN')}
@@ -590,7 +593,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                             <button
                               type="button"
                               onClick={() => onViewReceipt(tx.receiptId!)}
-                              className="flex-1 min-h-[38px] rounded-[2px] border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-[#0D0E10] cursor-pointer"
+                              className="flex-1 min-h-[42px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#0D0E10] cursor-pointer"
                             >
                               View पावती
                             </button>
@@ -598,7 +601,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onOpenDownloadPage(tx.receiptId!)}
-                                className="flex-1 min-h-[38px] rounded-[2px] bg-[#0D0E10] px-2.5 py-1.5 text-xs font-bold text-[#D2F801] cursor-pointer"
+                                className="flex-1 min-h-[42px] rounded-lg bg-[#0D0E10] px-3 py-1.5 text-xs font-bold text-[#D2F801] cursor-pointer"
                               >
                                 PNG / PDF
                               </button>
@@ -609,10 +612,10 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                           <button
                             type="button"
                             onClick={() => setVoidModalTx(tx)}
-                            className="min-h-[38px] rounded-[2px] border border-red-200 bg-white px-2.5 py-1.5 text-red-600 cursor-pointer"
+                            className="min-h-[42px] min-w-[42px] flex items-center justify-center rounded-lg border border-red-200 bg-white text-red-600 cursor-pointer"
                             title="Void Transaction"
                           >
-                            <Ban className="h-3.5 w-3.5" />
+                            <Ban className="h-4 w-4" />
                           </button>
                         )}
                       </div>
@@ -660,7 +663,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                           {startIdx + idx + 1}
                         </td>
                         <td className="py-3 px-3 whitespace-nowrap">
-                          <span className="inline-block rounded-[2px] border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0D0E10]">
+                          <span className="inline-block rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0D0E10]">
                             {tx.receiptNumber || 'N/A'}
                           </span>
                         </td>
@@ -700,13 +703,13 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                           ₹{tx.amount.toLocaleString('en-IN')}
                         </td>
                         <td className="py-3 pl-3 pr-5 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center justify-end gap-1">
+                          <div className="inline-flex items-center justify-end gap-1.5">
                             {tx.receiptId && (
                               <>
                                 <button
                                   type="button"
                                   onClick={() => onViewReceipt(tx.receiptId!)}
-                                  className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-[#0D0E10] hover:bg-slate-100 cursor-pointer"
+                                  className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#0D0E10] hover:bg-slate-100 cursor-pointer"
                                   title="View & Print Receipt"
                                 >
                                   <Eye className="h-3.5 w-3.5" />
@@ -715,7 +718,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => onOpenDownloadPage(tx.receiptId!)}
-                                    className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-slate-200 bg-[#0D0E10] text-[#D2F801] hover:bg-black cursor-pointer"
+                                    className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-[#0D0E10] text-[#D2F801] hover:bg-black cursor-pointer"
                                     title="Download PNG / PDF Receipt"
                                   >
                                     <Download className="h-3.5 w-3.5" />
@@ -728,7 +731,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setVoidModalTx(tx)}
-                                className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-400 hover:bg-red-50 hover:text-red-600 hover:border-red-200 cursor-pointer"
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 hover:bg-red-50 hover:text-red-600 hover:border-red-200 cursor-pointer"
                                 title="Void Transaction"
                               >
                                 <Ban className="h-3.5 w-3.5" />
@@ -748,8 +751,8 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
 
       {/* TAB 2: Expense Table & Mobile Cards */}
       {!isLoading && activeTab === 'expense' && (
-        <div className="rounded-[2px] border border-slate-200 bg-white overflow-hidden">
-          <div className="md:hidden p-3.5 space-y-3 max-h-[58vh] overflow-y-auto">
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="md:hidden p-3.5 space-y-3 max-h-[60vh] overflow-y-auto">
             {pagedExpense.length === 0 ? (
               <p className="py-8 text-center text-xs text-slate-400">
                 No expense records recorded yet.
@@ -760,7 +763,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                 return (
                   <div
                     key={tx.id}
-                    className={`rounded-[2px] border border-slate-200 p-3.5 space-y-2 ${
+                    className={`rounded-2xl border border-slate-200 p-4 space-y-2.5 ${
                       isVoid ? 'bg-red-50/40 opacity-70' : 'bg-[#FAFAFA]'
                     }`}
                   >
@@ -788,9 +791,9 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                         <button
                           type="button"
                           onClick={() => setVoidModalTx(tx)}
-                          className="inline-flex items-center gap-1 rounded-[2px] border border-red-200 bg-white px-3 py-1.5 text-[11px] font-bold text-red-600 cursor-pointer"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3.5 py-1.5 text-[11px] font-bold text-red-600 cursor-pointer"
                         >
-                          <Ban className="h-3 w-3" />
+                          <Ban className="h-3.5 w-3.5" />
                           <span>Void Entry</span>
                         </button>
                       </div>
@@ -864,10 +867,10 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                         </td>
                         <td className="py-3 pl-3 pr-5 text-right whitespace-nowrap">
                           {!isVoid && canManageExpense && (
-                            <button
+                              <button
                               type="button"
                               onClick={() => setVoidModalTx(tx)}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-400 hover:bg-red-50 hover:text-red-600 hover:border-red-200 cursor-pointer"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 hover:bg-red-50 hover:text-red-600 hover:border-red-200 cursor-pointer"
                               title="Void Expense"
                             >
                               <Ban className="h-3.5 w-3.5" />
@@ -886,8 +889,8 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
 
       {/* TAB 3: Pending Vargani Pledges */}
       {!isLoading && activeTab === 'pending' && (
-        <div className="rounded-[2px] border border-slate-200 bg-white overflow-hidden">
-          <div className="md:hidden p-3.5 space-y-3 max-h-[58vh] overflow-y-auto">
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="md:hidden p-3.5 space-y-3 max-h-[60vh] overflow-y-auto">
             {pagedPending.length === 0 ? (
               <p className="py-8 text-center text-xs text-slate-400">
                 No pending pledges! All vargani has been collected.
@@ -898,17 +901,22 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className={`rounded-[2px] border border-slate-200 p-3.5 space-y-2.5 ${
+                    className={`rounded-2xl border border-slate-200 p-4 space-y-3 ${
                       isReceived ? 'bg-emerald-50/30 text-slate-500' : 'bg-[#FAFAFA]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <span className="font-mono text-[10px] font-bold text-slate-500">
-                          {item.status} · {item.dueDate ? new Date(item.dueDate).toLocaleDateString('en-IN') : 'During Utsav'}
-                        </span>
-                        <p className="text-sm font-extrabold text-[#0D0E10] truncate">{item.personName}</p>
-                        <p className="text-[11px] font-mono text-slate-500">{item.mobile || 'No mobile'}</p>
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white border border-slate-200 text-xs font-bold text-[#0D0E10]">
+                          {getInitials(item.personName)}
+                        </div>
+                        <div className="min-w-0">
+                          <span className="font-mono text-[10px] font-bold text-slate-500">
+                            {item.status} · {item.dueDate ? new Date(item.dueDate).toLocaleDateString('en-IN') : 'During Utsav'}
+                          </span>
+                          <p className="text-sm font-extrabold text-[#0D0E10] truncate">{item.personName}</p>
+                          <p className="text-[11px] font-mono text-slate-500">{item.mobile || 'No mobile'}</p>
+                        </div>
                       </div>
                       <p className="text-base font-extrabold text-[#0D0E10] tabular-nums shrink-0">
                         ₹{item.expectedAmount.toLocaleString('en-IN')}
@@ -918,7 +926,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                       <button
                         type="button"
                         onClick={() => setConvertPendingItem(item)}
-                        className="w-full min-h-[40px] rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-3 py-2 text-xs font-extrabold text-[#0D0E10] cursor-pointer"
+                        className="w-full min-h-[42px] rounded-lg bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-extrabold text-[#0D0E10] cursor-pointer"
                       >
                         Receive &amp; Issue Receipt
                       </button>
@@ -990,7 +998,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                             <button
                               type="button"
                               onClick={() => setConvertPendingItem(item)}
-                              className="rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-3 py-1.5 text-[11px] font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer"
+                              className="rounded-lg bg-[#D2F801] border border-[#BFE200] px-3.5 py-1.5 text-[11px] font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer"
                             >
                               Receive &amp; Issue Receipt
                             </button>
@@ -1008,30 +1016,30 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
 
       {/* Pagination Footer */}
       {!isLoading && activeRowsCount > 0 && (
-        <div className="rounded-[2px] border border-slate-200 bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
           <span className="text-slate-500 tabular-nums">
             Showing <strong className="text-[#0D0E10]">{startIdx + 1}</strong> to{' '}
             <strong className="text-[#0D0E10]">{Math.min(startIdx + pageSize, activeRowsCount)}</strong> of{' '}
             <strong className="text-[#0D0E10]">{activeRowsCount}</strong> entries
           </span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               disabled={safePage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1 rounded-[2px] border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               <span>Previous</span>
             </button>
-            <span className="inline-flex h-7 min-w-[28px] items-center justify-center rounded-[2px] bg-[#0D0E10] px-2 font-mono text-xs font-bold text-[#D2F801] tabular-nums">
+            <span className="inline-flex h-8 min-w-[44px] items-center justify-center rounded-lg bg-[#0D0E10] px-3 font-mono text-xs font-bold text-[#D2F801] tabular-nums">
               {safePage} / {totalPages}
             </span>
             <button
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex items-center gap-1 rounded-[2px] border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="h-3.5 w-3.5" />
@@ -1043,7 +1051,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
       {/* VOID CONFIRMATION MODAL */}
       {voidModalTx && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0E10]/60 p-4 backdrop-blur-xs">
-          <div className="relative w-full max-w-md rounded-[2px] border border-slate-200 bg-white p-6 shadow-2xl">
+          <div className="relative w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
             <div className="flex items-center gap-3 text-red-600">
               <AlertTriangle className="h-5 w-5" />
               <h3 className="text-base font-bold text-[#0D0E10]">Void Transaction (हिशोब रद्द करा)</h3>
@@ -1064,7 +1072,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                   value={voidReason}
                   onChange={(e) => setVoidReason(e.target.value)}
                   placeholder="e.g. Duplicate entry or cheque bounced"
-                  className="w-full rounded-[2px] border border-slate-300 p-2.5 text-xs text-[#0D0E10] focus:border-red-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 p-3 text-xs text-[#0D0E10] focus:border-red-500 focus:outline-none"
                 />
               </div>
 
@@ -1072,14 +1080,14 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => setVoidModalTx(null)}
-                  className="rounded-[2px] border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isVoiding}
-                  className="rounded-[2px] bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50 cursor-pointer"
+                  className="rounded-lg bg-red-600 px-5 py-2 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50 cursor-pointer"
                 >
                   {isVoiding ? 'Voiding...' : 'Confirm Void'}
                 </button>
@@ -1092,8 +1100,8 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
       {/* CONVERT PENDING MODAL */}
       {convertPendingItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0E10]/60 p-4 backdrop-blur-xs">
-          <div className="relative w-full max-w-md rounded-[2px] border border-slate-200 bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+          <div className="relative w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-[#0D0E10]">Receive Donation &amp; Generate Receipt</h3>
                 <p className="text-xs text-slate-500">From {convertPendingItem.personName}</p>
@@ -1101,14 +1109,14 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
               <button
                 type="button"
                 onClick={() => setConvertPendingItem(null)}
-                className="text-slate-400 hover:text-[#0D0E10] cursor-pointer"
+                className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <form onSubmit={handleConvertPending} className="mt-4 space-y-3">
-              <div className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3 text-xs font-semibold text-slate-700 flex items-center justify-between">
+              <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 text-xs font-semibold text-slate-700 flex items-center justify-between">
                 <span>Amount to Receive</span>
                 <span className="text-base font-extrabold text-[#10B981] tabular-nums">
                   ₹{convertPendingItem.expectedAmount.toLocaleString('en-IN')}
@@ -1122,7 +1130,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                 <select
                   value={convertMode}
                   onChange={(e) => setConvertMode(e.target.value as PaymentMode)}
-                  className="w-full rounded-[2px] border border-slate-300 p-2 text-xs font-medium text-[#0D0E10]"
+                  className="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-medium text-[#0D0E10]"
                 >
                   <option value={PaymentMode.CASH}>Cash (रोख)</option>
                   <option value={PaymentMode.UPI}>UPI / Online (GPay, PhonePe)</option>
@@ -1138,7 +1146,7 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                   value={convertNotes}
                   onChange={(e) => setConvertNotes(e.target.value)}
                   placeholder="Optional remarks"
-                  className="w-full rounded-[2px] border border-slate-300 p-2 text-xs text-[#0D0E10]"
+                  className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-[#0D0E10]"
                 />
               </div>
 
@@ -1146,14 +1154,14 @@ export const EntriesManager: React.FC<EntriesManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => setConvertPendingItem(null)}
-                  className="rounded-[2px] border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isConverting}
-                  className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#D2F801] border border-[#BFE200] px-5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] disabled:opacity-50 cursor-pointer"
                 >
                   <Check className="h-4 w-4" />
                   <span>{isConverting ? 'Generating Receipt...' : 'Save & Print Receipt'}</span>

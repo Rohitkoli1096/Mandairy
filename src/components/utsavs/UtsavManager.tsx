@@ -112,7 +112,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
   return (
     <div className="space-y-5">
       {/* Top Cycle Selector & Action Workspace */}
-      <div className="rounded-[2px] border border-slate-200 bg-white p-5 space-y-5">
+      <div className="rounded-3xl border border-slate-200 bg-white p-5 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -132,7 +132,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateToTab('billing')}
-                className="inline-flex items-center gap-1 rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3 py-2 text-xs font-bold text-[#059669] hover:bg-white transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-slate-200 bg-[#FAFAFA] px-4 py-2 text-xs font-bold text-[#059669] hover:bg-white transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Unlock Unlimited (GROWTH)</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -144,7 +144,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigateToTab('billing')}
-                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#0D0E10] px-4 py-2 text-xs font-bold text-[#D2F801] hover:bg-black transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#0D0E10] px-4 py-2 text-xs font-bold text-[#D2F801] hover:bg-black transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Lock className="h-3.5 w-3.5" />
                   <span>Limit Reached · Upgrade</span>
@@ -154,7 +154,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                   id="btn-create-utsav"
                   type="button"
                   onClick={() => setShowCreateModal(true)}
-                  className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#D2F801] border border-[#BFE200] px-5 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <PlusCircle className="h-4 w-4" />
                   <span>Create Festival</span>
@@ -164,7 +164,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
         </div>
 
         {errorMsg && (
-          <div className="flex items-center justify-between rounded-[2px] border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
+          <div className="flex items-center justify-between rounded-2xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
             <span>{errorMsg}</span>
             <button
               type="button"
@@ -178,7 +178,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
 
         {/* Horizontal Festival Cycle Cards */}
         {utsavs.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
             {utsavs.map((utsav) => {
               const isSelected = focusedUtsav?.id === utsav.id;
               return (
@@ -186,9 +186,9 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                   key={utsav.id}
                   type="button"
                   onClick={() => setSelectedId(utsav.id)}
-                  className={`rounded-[2px] border p-3 text-left transition-colors cursor-pointer ${
+                  className={`rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-[#0D0E10] bg-[#0D0E10] text-white'
+                      ? 'border-[#0D0E10] bg-[#0D0E10] text-white shadow-xs'
                       : 'border-slate-200 bg-[#FAFAFA] text-[#0D0E10] hover:border-slate-300 hover:bg-white'
                   }`}
                 >
@@ -216,7 +216,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
             })}
           </div>
         ) : (
-          <div className="rounded-[2px] border border-dashed border-slate-300 bg-[#FAFAFA] py-10 text-center text-xs text-slate-500">
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-[#FAFAFA] py-10 text-center text-xs text-slate-500">
             No festivals created yet. Click <strong>Create Festival</strong> to start your first Utsav ledger.
           </div>
         )}
@@ -225,7 +225,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
         {focusedUtsav && (
           <>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              <div className="rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
+              <div className="rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Target Budget
                 </p>
@@ -234,7 +234,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                 </p>
               </div>
 
-              <div className="rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
+              <div className="rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Collected
                 </p>
@@ -243,7 +243,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                 </p>
               </div>
 
-              <div className="rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
+              <div className="rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Expenses
                 </p>
@@ -252,7 +252,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                 </p>
               </div>
 
-              <div className="rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
+              <div className="rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Net Surplus
                 </p>
@@ -261,7 +261,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                 </p>
               </div>
 
-              <div className="rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
+              <div className="rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Goal Achieved
                 </p>
@@ -270,7 +270,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                 </p>
               </div>
 
-              <div className="rounded-[2px] border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
+              <div className="rounded-2xl border border-slate-200 bg-[#FAFAFA] px-3.5 py-3">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Status
                 </p>
@@ -289,7 +289,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
             </div>
 
             {/* Featured Focused Utsav Action Card */}
-            <div className="rounded-[2px] border border-slate-300 bg-white p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="rounded-2xl border border-slate-300 bg-white p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1.5 min-w-0">
                 <h3 className="text-base font-extrabold text-[#0D0E10] truncate">
                   {focusedUtsav.name}
@@ -308,9 +308,9 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                   )}
                 </p>
                 <div className="pt-1 max-w-md">
-                  <div className="h-1.5 w-full bg-slate-100 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                     <div
-                      className="h-full bg-[#10B981]"
+                      className="h-full rounded-full bg-[#10B981]"
                       style={{ width: `${focusedGoalPct}%` }}
                     />
                   </div>
@@ -321,7 +321,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectActiveUtsav(focusedUtsav)}
-                  className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#0D0E10] px-4 py-2 text-xs font-bold text-[#D2F801] hover:bg-black cursor-pointer whitespace-nowrap"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0D0E10] px-4 py-2 text-xs font-bold text-[#D2F801] hover:bg-black cursor-pointer whitespace-nowrap"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   <span>Open Dashboard</span>
@@ -331,7 +331,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateToTab('reports')}
-                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer whitespace-nowrap"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer whitespace-nowrap"
                   >
                     <BarChart3 className="h-3.5 w-3.5 text-[#10B981]" />
                     <span>Audit Reports</span>
@@ -344,7 +344,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleStatusChange(focusedUtsav.id, UtsavStatus.RUNNING)}
-                        className="inline-flex items-center gap-1 rounded-[2px] border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer whitespace-nowrap"
+                        className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer whitespace-nowrap"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         <span>Set Running</span>
@@ -354,7 +354,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleStatusChange(focusedUtsav.id, UtsavStatus.COMPLETED)}
-                        className="inline-flex items-center gap-1 rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap"
+                        className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap"
                       >
                         <span>Mark Completed</span>
                       </button>
@@ -369,7 +369,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
 
       {/* Consolidated All Campaigns Ledger Table */}
       {utsavs.length > 0 && (
-        <div className="rounded-[2px] border border-slate-200 bg-white overflow-hidden">
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
           <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#0D0E10] font-heading">All Festival Campaigns</h3>
             <span className="text-xs text-slate-500 tabular-nums">{utsavs.length} total campaigns</span>
@@ -435,7 +435,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                             e.stopPropagation();
                             onSelectActiveUtsav(utsav);
                           }}
-                          className="rounded-[2px] border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer"
+                          className="rounded-lg border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer"
                         >
                           Open Hisab
                         </button>
@@ -452,13 +452,13 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
       {/* CREATE UTSAV MODAL */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0E10]/60 p-4 backdrop-blur-xs">
-          <div className="relative w-full max-w-md rounded-[2px] border border-slate-200 bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+          <div className="relative w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-[#0D0E10]">Create New Festival / उत्सव</h3>
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="text-slate-400 hover:text-[#0D0E10] cursor-pointer"
+                className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -475,7 +475,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Ganeshotsav 2026"
-                  className="w-full rounded-[2px] border border-slate-300 p-2 text-xs font-medium text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-medium text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
                 />
               </div>
 
@@ -489,7 +489,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                     required
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full rounded-[2px] border border-slate-300 p-2 text-xs text-[#0D0E10]"
+                    className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-[#0D0E10]"
                   />
                 </div>
                 <div>
@@ -501,7 +501,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                     required
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full rounded-[2px] border border-slate-300 p-2 text-xs text-[#0D0E10]"
+                    className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-[#0D0E10]"
                   />
                 </div>
               </div>
@@ -516,7 +516,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                   value={budget}
                   onChange={(e) => setBudget(e.target.value)}
                   placeholder="250000"
-                  className="w-full rounded-[2px] border border-slate-300 p-2 text-xs font-bold text-[#0D0E10] tabular-nums"
+                  className="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-bold text-[#0D0E10] tabular-nums"
                 />
               </div>
 
@@ -529,7 +529,7 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="e.g. 15th Year Silver Jubilee Celebration and Mahaprasad"
-                  className="w-full rounded-[2px] border border-slate-300 p-2 text-xs text-[#0D0E10]"
+                  className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-[#0D0E10]"
                 />
               </div>
 
@@ -537,14 +537,14 @@ export const UtsavManager: React.FC<UtsavManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="rounded-[2px] border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] disabled:opacity-50 cursor-pointer"
+                  className="rounded-lg bg-[#D2F801] border border-[#BFE200] px-5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? 'Creating...' : 'Create Festival'}
                 </button>

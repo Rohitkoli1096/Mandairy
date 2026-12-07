@@ -116,12 +116,12 @@ export const AuditTrail: React.FC = () => {
                 return (
                   <div
                     key={log.id}
-                    className="rounded-[2px] border border-slate-200 bg-[#FAFAFA] p-3.5 space-y-2.5"
+                    className="rounded-2xl border border-slate-200 bg-[#FAFAFA] p-4 space-y-2.5"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 space-y-1">
                         <span
-                          className={`inline-block rounded-[2px] px-2 py-0.5 text-[10px] font-bold border ${
+                          className={`inline-block rounded-lg px-2.5 py-0.5 text-[10px] font-bold border ${
                             ACTION_COLORS[log.action] || 'bg-slate-100 text-slate-700 border-slate-200'
                           }`}
                         >
@@ -138,21 +138,21 @@ export const AuditTrail: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-slate-200/80 pt-2">
+                    <div className="flex items-center justify-between border-t border-slate-200/80 pt-2.5">
                       <span className="font-mono text-[10px] text-slate-400">
                         IP: {log.ipAddress || '127.0.0.1'}
                       </span>
                       <button
                         type="button"
                         onClick={() => setExpandedLogId(isExpanded ? null : log.id)}
-                        className="rounded-[2px] border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#0D0E10] cursor-pointer"
+                        className="rounded-lg border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold text-[#0D0E10] cursor-pointer"
                       >
                         {isExpanded ? 'Hide Payload' : 'View Payload'}
                       </button>
                     </div>
 
                     {isExpanded && (
-                      <div className="rounded-[2px] bg-[#0D0E10] p-3 font-mono text-[10px] overflow-x-auto text-[#10B981]">
+                      <div className="rounded-xl bg-[#0D0E10] p-3 font-mono text-[10px] overflow-x-auto text-[#10B981]">
                         <pre>{JSON.stringify(log.details, null, 2)}</pre>
                       </div>
                     )}

@@ -262,9 +262,9 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
         <div className="flex items-start gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0D0E10] text-[#D2F801]">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0D0E10] text-[#D2F801]">
             <FileCheck2 className="h-5 w-5" />
           </div>
           <div>
@@ -284,7 +284,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
               id="btn-receipts-export-all"
               onClick={handleDownloadAllData}
               disabled={isExportingAll}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#0D0E10] bg-[#0D0E10] px-3.5 py-2 text-xs font-bold text-[#D2F801] hover:bg-black cursor-pointer disabled:opacity-50"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#0D0E10] bg-[#0D0E10] px-4 py-2 text-xs font-bold text-[#D2F801] hover:bg-black cursor-pointer disabled:opacity-50"
             >
               <Archive className="h-3.5 w-3.5" />
               <span>{isExportingAll ? 'Exporting...' : 'Download All Data'}</span>
@@ -294,7 +294,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
           <button
             type="button"
             onClick={fetchReceiptsList}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer"
           >
             <RefreshCw className="h-3.5 w-3.5 text-[#10B981]" />
             <span>Refresh Receipts</span>
@@ -303,7 +303,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
       </div>
 
       {exportToast && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-900">
+        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-900">
           <Download className="h-4 w-4 text-[#10B981] shrink-0" />
           <span>{exportToast}</span>
         </div>
@@ -312,7 +312,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
       {/* Main 12-Col Split: Donor Receipt Selector (5) + Live Export Studio (7) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Donor Receipts List with locked header + Excel-like scrollable rows */}
-        <div className="lg:col-span-5 rounded-[2px] border border-slate-200 bg-white overflow-hidden flex flex-col max-h-[460px] lg:max-h-[680px] lg:h-[calc(100vh-13rem)]">
+        <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col max-h-[460px] lg:max-h-[680px] lg:h-[calc(100vh-13rem)] shadow-2xs">
           <div className="shrink-0 border-b border-slate-200 p-4 space-y-3 bg-[#FAFAFA]">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold text-[#0D0E10]">Issued Receipts ({receipts.length})</h2>
@@ -320,13 +320,13 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
             </div>
 
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search donor name, receipt no, mobile..."
-                className="w-full rounded-[2px] border border-slate-200 bg-white pl-9 pr-3 py-2 text-xs font-medium text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 py-2.5 text-xs font-medium text-[#0D0E10] focus:border-[#0D0E10] focus:outline-none"
               />
             </div>
           </div>
@@ -382,7 +382,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
                           onClick={() => handleQuickRowDownload(item, 'png')}
                           disabled={exportingKey !== null}
                           title={`Download ${fileHint}.png`}
-                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer disabled:opacity-50"
+                          className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer disabled:opacity-50"
                         >
                           <ImageIcon className="h-3 w-3" />
                           <span>{exportingKey === `${item.id}_png` ? '...' : 'PNG'}</span>
@@ -392,7 +392,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
                           onClick={() => handleQuickRowDownload(item, 'pdf')}
                           disabled={exportingKey !== null}
                           title={`Download ${fileHint}.pdf`}
-                          className="inline-flex items-center gap-1 rounded-md bg-[#0D0E10] px-2 py-1 text-[10px] font-bold text-[#D2F801] hover:bg-black cursor-pointer disabled:opacity-50"
+                          className="inline-flex min-h-[32px] items-center gap-1 rounded-lg bg-[#0D0E10] px-2.5 py-1 text-[10px] font-bold text-[#D2F801] hover:bg-black cursor-pointer disabled:opacity-50"
                         >
                           <FileText className="h-3 w-3" />
                           <span>{exportingKey === `${item.id}_pdf` ? '...' : 'PDF'}</span>
@@ -458,11 +458,11 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
                     <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       PDF Paper Layout
                     </label>
-                    <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] p-1 text-xs">
+                    <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-1 text-xs">
                       <button
                         type="button"
                         onClick={() => setPaperSize('a5')}
-                        className={`rounded-md py-1.5 font-semibold cursor-pointer transition-colors ${
+                        className={`rounded-lg py-1.5 font-semibold cursor-pointer transition-colors ${
                           paperSize === 'a5'
                             ? 'bg-white text-[#0D0E10] border border-slate-200 shadow-2xs'
                             : 'text-slate-500 hover:text-[#0D0E10]'
@@ -473,7 +473,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
                       <button
                         type="button"
                         onClick={() => setPaperSize('a4')}
-                        className={`rounded-md py-1.5 font-semibold cursor-pointer transition-colors ${
+                        className={`rounded-lg py-1.5 font-semibold cursor-pointer transition-colors ${
                           paperSize === 'a4'
                             ? 'bg-white text-[#0D0E10] border border-slate-200 shadow-2xs'
                             : 'text-slate-500 hover:text-[#0D0E10]'
@@ -500,7 +500,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
                             disabled={!unlocked}
                             onClick={() => setStyleOverride(tpl)}
                             title={unlocked ? `Preview ${tpl} layout` : 'Unlock this template under Receipt Templates'}
-                            className={`rounded-md px-2.5 py-1 text-[11px] font-bold capitalize transition-colors ${
+                            className={`rounded-lg px-3 py-1 text-[11px] font-bold capitalize transition-colors ${
                               resolvedStyle === tpl
                                 ? 'bg-[#0D0E10] text-[#D2F801]'
                                 : unlocked
@@ -522,7 +522,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
                     type="button"
                     onClick={() => handleDownloadSelected('png')}
                     disabled={exportingKey !== null}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#0D0E10] px-4 py-2.5 text-xs font-bold text-white hover:bg-black cursor-pointer disabled:opacity-50"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0D0E10] px-4 py-2.5 text-xs font-bold text-white hover:bg-black cursor-pointer disabled:opacity-50"
                   >
                     <ImageIcon className="h-4 w-4 text-[#D2F801]" />
                     <span>{exportingKey === 'main_png' ? 'Rendering PNG...' : 'Download PNG (1600px)'}</span>
@@ -532,7 +532,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
                     type="button"
                     onClick={() => handleDownloadSelected('pdf')}
                     disabled={exportingKey !== null}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#D2F801] border border-[#BFE200] px-4 py-2.5 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer disabled:opacity-50"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#D2F801] border border-[#BFE200] px-4 py-2.5 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer disabled:opacity-50"
                   >
                     <FileText className="h-4 w-4" />
                     <span>
@@ -543,7 +543,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
                   >
                     <Printer className="h-4 w-4" />
                     <span>Print</span>
@@ -552,7 +552,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyLink}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
                   >
                     {copiedLink ? <Check className="h-4 w-4 text-[#10B981]" /> : <Copy className="h-4 w-4" />}
                     <span>{copiedLink ? 'Copied' : 'Copy Link'}</span>
@@ -563,7 +563,7 @@ export const ReceiptDownloadPage: React.FC<ReceiptDownloadPageProps> = ({
                       href={selectedDetail.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] px-3.5 py-2.5 text-xs font-bold text-white hover:bg-emerald-600 cursor-pointer ml-auto"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-bold text-white hover:bg-emerald-600 cursor-pointer ml-auto"
                     >
                       <Share2 className="h-4 w-4" />
                       <span>Send on WhatsApp</span>

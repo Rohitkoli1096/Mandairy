@@ -291,9 +291,9 @@ export const CollapsedDesktopNav: React.FC<CollapsedDesktopNavProps> = ({
                 onSelectTab(item.id);
                 setMoreOpen(false);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
-                  ? 'bg-[#0D0E10] text-white'
+                  ? 'bg-[#0D0E10] text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-[#0D0E10]'
               }`}
             >
@@ -320,9 +320,9 @@ export const CollapsedDesktopNav: React.FC<CollapsedDesktopNavProps> = ({
             <button
               type="button"
               onClick={() => setMoreOpen((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isMoreActive
-                  ? 'bg-[#0D0E10] text-white'
+                  ? 'bg-[#0D0E10] text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-[#0D0E10]'
               }`}
             >
@@ -336,7 +336,7 @@ export const CollapsedDesktopNav: React.FC<CollapsedDesktopNavProps> = ({
             </button>
 
             {moreOpen && (
-              <div className="absolute left-0 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-xl z-50 grid grid-cols-1 gap-0.5">
+              <div className="absolute left-0 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl z-50 grid grid-cols-1 gap-0.5">
                 {moreItems.map((item) => {
                   const SubIcon = item.icon;
                   const isActive = activeTab === item.id;
@@ -348,7 +348,7 @@ export const CollapsedDesktopNav: React.FC<CollapsedDesktopNavProps> = ({
                         onSelectTab(item.id);
                         setMoreOpen(false);
                       }}
-                      className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-left transition-colors cursor-pointer ${
+                      className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-left transition-colors cursor-pointer ${
                         isActive
                           ? 'bg-[#0D0E10] text-white'
                           : 'text-slate-700 hover:bg-slate-50 hover:text-[#0D0E10]'
@@ -375,7 +375,7 @@ export const CollapsedDesktopNav: React.FC<CollapsedDesktopNavProps> = ({
           <button
             type="button"
             onClick={onOpenIncomeModal}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#D2F801] border border-[#BFE200] px-4 py-1.5 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#D2F801] border border-[#BFE200] px-4 py-1.5 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>New Receipt</span>
@@ -384,7 +384,7 @@ export const CollapsedDesktopNav: React.FC<CollapsedDesktopNavProps> = ({
           <button
             type="button"
             onClick={() => onSelectTab('utsavs')}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D0E10] px-4 py-1.5 text-xs font-bold text-white hover:bg-black transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0D0E10] px-4 py-1.5 text-xs font-bold text-white hover:bg-black transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <CalendarDays className="h-3.5 w-3.5" />
             <span>View Utsavs</span>

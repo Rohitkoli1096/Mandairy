@@ -114,7 +114,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
       aria-modal="true"
       aria-labelledby="razorpay-checkout-title"
     >
-      <div className="w-full max-w-lg rounded-t-xl sm:rounded-[2px] border border-slate-200 bg-white shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div className="w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-slate-200 bg-white shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
         {/* Top brand bar */}
         <div className="h-1.5 w-full bg-gradient-to-r from-[#1E3A8A] via-[#0D9488] to-[#F59E0B] shrink-0" />
 
@@ -144,7 +144,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
             disabled={isPaying}
             onClick={onClose}
             aria-label="Close checkout"
-            className="rounded-[2px] p-1.5 text-slate-400 hover:bg-slate-200 hover:text-[#0D0E10] cursor-pointer disabled:opacity-40"
+            className="rounded-full p-2 text-slate-400 hover:bg-slate-200 hover:text-[#0D0E10] cursor-pointer disabled:opacity-40"
           >
             <X className="h-4 w-4" />
           </button>
@@ -153,7 +153,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
         {/* Scrollable Content */}
         <div className="overflow-y-auto p-5 space-y-4">
           {/* Amount & Order Summary Strip */}
-          <div className="flex items-center justify-between gap-4 rounded-[2px] border border-slate-200 bg-[#0D0E10] px-4 py-3.5 text-white">
+          <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#0D0E10] px-4 py-3.5 text-white">
             <div className="min-w-0">
               <p className="text-[11px] text-slate-400 truncate">
                 {mandalName || 'Mandal Workspace'} · Order {order.orderId}
@@ -169,7 +169,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
           </div>
 
           {/* Features & Quotas Immediately Assigned */}
-          <div className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-4">
+          <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4">
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#10B981] mb-2.5">
               Assigned Automatically After Verification
             </p>
@@ -185,7 +185,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
 
           {/* Mode Details & Payment Method Preview (Test mode vs Live Razorpay) */}
           {order.liveMode ? (
-            <div className="rounded-[2px] border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-xs text-emerald-900 flex items-start gap-2.5">
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-xs text-emerald-900 flex items-start gap-2.5">
               <ShieldCheck className="h-4 w-4 text-[#10B981] shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">Live Razorpay Gateway Connected</p>
@@ -196,7 +196,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="rounded-[2px] border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[11px] text-amber-950">
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[11px] text-amber-950">
                 <span className="font-bold">Sandbox Verification Mode:</span> Set{' '}
                 <code className="font-mono font-bold">RAZORPAY_KEY_ID</code> and{' '}
                 <code className="font-mono font-bold">RAZORPAY_KEY_SECRET</code> in server environment for live Razorpay settlement. In test mode, signature verification activates your subscription immediately.
@@ -218,7 +218,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
                         key={id}
                         type="button"
                         onClick={() => setSelectedMethod(id)}
-                        className={`flex items-center justify-center gap-1.5 rounded-[2px] border py-2.5 px-2 text-xs font-bold transition-colors cursor-pointer ${
+                        className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border py-2.5 px-2 text-xs font-bold transition-colors cursor-pointer ${
                           active
                             ? 'border-[#0D0E10] bg-[#0D0E10] text-[#D2F801]'
                             : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
@@ -235,7 +235,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
           )}
 
           {errorMsg && (
-            <div className="flex items-start gap-2 rounded-[2px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-800">
+            <div className="flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-800">
               <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
@@ -254,7 +254,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
               type="button"
               disabled={isPaying}
               onClick={onClose}
-              className="rounded-[2px] border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer disabled:opacity-40"
+              className="min-h-[40px] rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer disabled:opacity-40"
             >
               Cancel
             </button>
@@ -262,7 +262,7 @@ export const RazorpayCheckoutModal: React.FC<RazorpayCheckoutModalProps> = ({
               type="button"
               disabled={isPaying}
               onClick={handleConfirmPayment}
-              className="inline-flex items-center gap-2 rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-4 py-2.5 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#D2F801] border border-[#BFE200] px-5 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
             >
               <span>
                 {isPaying

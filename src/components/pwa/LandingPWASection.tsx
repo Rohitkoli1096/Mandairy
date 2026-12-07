@@ -115,7 +115,7 @@ export const LandingPWASection: React.FC = () => {
       className="w-full bg-white bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:44px_44px] py-12 sm:py-20 border-b border-slate-200/80"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-[2px] border border-[#0F241E] bg-[#0B1714] bg-[linear-gradient(to_right,rgba(16,185,129,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,185,129,0.06)_1px,transparent_1px)] bg-[size:44px_44px] shadow-[0_24px_64px_-18px_rgba(6,24,18,0.45)]">
+        <div className="relative overflow-hidden rounded-3xl border border-[#0F241E] bg-[#0B1714] bg-[linear-gradient(to_right,rgba(16,185,129,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,185,129,0.06)_1px,transparent_1px)] bg-[size:44px_44px] shadow-[0_24px_64px_-18px_rgba(6,24,18,0.45)]">
           {/* Executive Mandairy Brand Hairline */}
           <div className="h-1 w-full bg-gradient-to-r from-[#1E3A8A] via-[#0D9488] to-[#F59E0B]" />
 
@@ -145,40 +145,40 @@ export const LandingPWASection: React.FC = () => {
 
                 {/* 2x2 Platform & Capability Cards */}
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-                  <div className="rounded-[2px] border border-white/10 bg-white/[0.04] p-3 sm:p-3.5 hover:border-emerald-400/35 transition-colors">
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 sm:p-4 hover:border-emerald-400/35 transition-colors">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-xs font-extrabold text-white truncate">Direct Android APK</p>
-                      <PackageCheck className="h-3.5 w-3.5 text-[#D2F801] shrink-0" />
+                      <PackageCheck className="h-4 w-4 text-[#D2F801] shrink-0" />
                     </div>
                     <p className="mt-1 font-mono text-[10px] sm:text-[11px] text-[#34D399] truncate">
                       {apkAvailable ? 'mandairy.apk Ready' : 'TWA APK Package'}
                     </p>
                   </div>
 
-                  <div className="rounded-[2px] border border-white/10 bg-white/[0.04] p-3 sm:p-3.5 hover:border-emerald-400/35 transition-colors">
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 sm:p-4 hover:border-emerald-400/35 transition-colors">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-xs font-extrabold text-white truncate">iPhone / iPad App</p>
-                      <Smartphone className="h-3.5 w-3.5 text-[#34D399] shrink-0" />
+                      <Smartphone className="h-4 w-4 text-[#34D399] shrink-0" />
                     </div>
                     <p className="mt-1 font-mono text-[10px] sm:text-[11px] text-[#34D399] truncate">
                       Standalone iOS View
                     </p>
                   </div>
 
-                  <div className="rounded-[2px] border border-white/10 bg-white/[0.04] p-3 sm:p-3.5 hover:border-emerald-400/35 transition-colors">
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 sm:p-4 hover:border-emerald-400/35 transition-colors">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-xs font-extrabold text-white truncate">Offline Capable</p>
-                      <WifiOff className="h-3.5 w-3.5 text-[#34D399] shrink-0" />
+                      <WifiOff className="h-4 w-4 text-[#34D399] shrink-0" />
                     </div>
                     <p className="mt-1 font-mono text-[10px] sm:text-[11px] text-[#34D399] truncate">
                       Cached Ledger + Sync
                     </p>
                   </div>
 
-                  <div className="rounded-[2px] border border-white/10 bg-white/[0.04] p-3 sm:p-3.5 hover:border-emerald-400/35 transition-colors">
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 sm:p-4 hover:border-emerald-400/35 transition-colors">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-xs font-extrabold text-white truncate">Counter &amp; Kiosk</p>
-                      <QrCode className="h-3.5 w-3.5 text-[#D2F801] shrink-0" />
+                      <QrCode className="h-4 w-4 text-[#D2F801] shrink-0" />
                     </div>
                     <p className="mt-1 font-mono text-[10px] sm:text-[11px] text-[#D2F801] truncate">
                       Instant PDF + UPI QR
@@ -191,7 +191,7 @@ export const LandingPWASection: React.FC = () => {
                   <button
                     type="button"
                     onClick={handlePrimaryApkAction}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-5 py-2.5 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#D2F801] border border-[#BFE200] px-5 py-2.5 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <Download className="h-4 w-4 shrink-0" />
                     <span>{apkAvailable ? 'Download Android APK' : 'Get Direct Android APK'}</span>
@@ -201,7 +201,7 @@ export const LandingPWASection: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setActiveModal('ios')}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[2px] border border-white bg-white px-3 sm:px-4 py-2.5 text-xs font-extrabold text-[#0D0E10] hover:bg-slate-100 transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-white bg-white px-3.5 sm:px-4 py-2.5 text-xs font-extrabold text-[#0D0E10] hover:bg-slate-100 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Share className="h-3.5 w-3.5 shrink-0 text-[#065F46]" />
                       <span className="truncate">iPhone / iPad</span>
@@ -210,7 +210,7 @@ export const LandingPWASection: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleWebAppInstall}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[2px] border border-white/20 bg-white/[0.06] px-3 sm:px-4 py-2.5 text-xs font-bold text-white hover:bg-white/[0.12] transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/[0.06] px-3.5 sm:px-4 py-2.5 text-xs font-bold text-white hover:bg-white/[0.12] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Monitor className="h-3.5 w-3.5 shrink-0 text-[#34D399]" />
                       <span className="truncate">Desktop &amp; APK Guide</span>
@@ -219,7 +219,7 @@ export const LandingPWASection: React.FC = () => {
                 </div>
 
                 {installFeedback && (
-                  <p className="rounded-[2px] border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-200">
+                  <p className="rounded-2xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-200">
                     {installFeedback}
                   </p>
                 )}
@@ -227,7 +227,7 @@ export const LandingPWASection: React.FC = () => {
 
               {/* Right Column: Elevated Mobile App Card with Real QR & Key Benefits */}
               <div className="lg:col-span-5">
-                <div className="rounded-[2px] border border-white/15 bg-[#11211C] p-4 sm:p-6 shadow-xl">
+                <div className="rounded-2xl border border-white/15 bg-[#11211C] p-4 sm:p-6 shadow-xl">
                   {/* Card Top Brand Lockup */}
                   <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div className="flex items-center gap-3 min-w-0">
@@ -245,14 +245,14 @@ export const LandingPWASection: React.FC = () => {
                       </div>
                     </div>
 
-                    <span className="shrink-0 rounded-[2px] border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-[#34D399]">
+                    <span className="shrink-0 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-[10px] font-extrabold tracking-wide text-[#34D399]">
                       {apkAvailable ? 'APK Live' : isInstalled ? 'Installed' : 'TWA Ready'}
                     </span>
                   </div>
 
                   {/* QR Code + Feature Checklist */}
                   <div className="mt-5 flex flex-col sm:flex-row items-center sm:items-stretch gap-5">
-                    <div className="flex flex-col items-center rounded-[2px] bg-white p-3 shrink-0 shadow-md w-full max-w-[168px] sm:w-[152px]">
+                    <div className="flex flex-col items-center rounded-2xl bg-white p-3 shrink-0 shadow-md w-full max-w-[168px] sm:w-[152px]">
                       {qrDataUrl ? (
                         <img
                           src={qrDataUrl}
@@ -320,7 +320,7 @@ export const LandingPWASection: React.FC = () => {
           aria-modal="true"
           aria-labelledby="android-apk-modal-title"
         >
-          <div className="w-full max-w-lg rounded-[2px] border border-slate-200 bg-white shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+          <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div className="h-1 w-full bg-gradient-to-r from-[#1E3A8A] via-[#0D9488] to-[#F59E0B] shrink-0" />
             <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
               <div className="flex items-start justify-between gap-3">
@@ -342,13 +342,13 @@ export const LandingPWASection: React.FC = () => {
                   type="button"
                   onClick={() => setActiveModal(null)}
                   aria-label="Close APK modal"
-                  className="rounded-[2px] p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
+                  className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="rounded-[2px] border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-950">
                 <p className="font-bold">Why an .apk file isn&apos;t pre-bundled here:</p>
                 <p className="mt-1 text-[11px] leading-relaxed">
                   Compiling a signed Android <code className="font-mono font-bold">.apk</code> binary requires the Android SDK &amp; Java JDK (unavailable inside a browser web server). Everything required by Android is already configured in this app (<code className="font-mono">twa-manifest.json</code>, <code className="font-mono">manifest.json</code>, <code className="font-mono">/.well-known/assetlinks.json</code>, and 512×512 icons).
@@ -356,7 +356,7 @@ export const LandingPWASection: React.FC = () => {
               </div>
 
               <div className="space-y-3 text-xs text-slate-700">
-                <div className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-2">
+                <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <p className="font-extrabold text-[#0D0E10] inline-flex items-center gap-1.5">
                       <Terminal className="h-3.5 w-3.5 text-[#10B981]" />
@@ -365,18 +365,18 @@ export const LandingPWASection: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleCopyText(bubblewrapCommand, 'cmd')}
-                      className="inline-flex items-center gap-1 rounded-[2px] border border-slate-300 bg-white px-2 py-1 text-[10px] font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-2.5 py-1 text-[10px] font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer"
                     >
                       {copiedKey === 'cmd' ? <Check className="h-3 w-3 text-[#10B981]" /> : <Copy className="h-3 w-3" />}
                       <span>{copiedKey === 'cmd' ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
-                  <pre className="rounded-[2px] bg-[#0D0E10] p-2.5 font-mono text-[10px] text-[#D2F801] overflow-x-auto">
+                  <pre className="rounded-xl bg-[#0D0E10] p-3 font-mono text-[10px] text-[#D2F801] overflow-x-auto">
                     {bubblewrapCommand}
                   </pre>
                 </div>
 
-                <div className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-1.5">
+                <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-1.5">
                   <p className="font-extrabold text-[#0D0E10]">
                     Option 2: Zero-Setup APK via PWABuilder
                   </p>
@@ -385,7 +385,7 @@ export const LandingPWASection: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="rounded-[2px] border border-emerald-200 bg-emerald-50/70 p-3 text-[11px] text-emerald-950">
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-[11px] text-emerald-950">
                   <p className="font-bold">Host for Instant 1-Click Mandal Download:</p>
                   <p className="mt-0.5">
                     Place your generated file at <code className="font-mono font-bold">public/downloads/mandairy.apk</code> — this button will automatically become a direct <code className="font-mono">mandairy.apk</code> installer download for all members.
@@ -397,7 +397,7 @@ export const LandingPWASection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleCopyText(appUrl, 'apk-url')}
-                  className="flex-1 min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
+                  className="flex-1 min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
                 >
                   {copiedKey === 'apk-url' ? <Check className="h-3.5 w-3.5 text-[#10B981]" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{copiedKey === 'apk-url' ? 'Copied App URL' : 'Copy HTTPS URL'}</span>
@@ -405,7 +405,7 @@ export const LandingPWASection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="flex-1 min-h-[42px] rounded-[2px] bg-[#0D0E10] py-2 text-xs font-bold text-white hover:bg-black cursor-pointer"
+                  className="flex-1 min-h-[42px] rounded-lg bg-[#0D0E10] py-2 text-xs font-bold text-white hover:bg-black cursor-pointer"
                 >
                   Close
                 </button>
@@ -423,7 +423,7 @@ export const LandingPWASection: React.FC = () => {
           aria-modal="true"
           aria-labelledby="landing-ios-guide-title"
         >
-          <div className="w-full max-w-md rounded-[2px] border border-slate-200 bg-white shadow-2xl overflow-hidden">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
             <div className="h-1 w-full bg-gradient-to-r from-[#1E3A8A] via-[#0D9488] to-[#F59E0B]" />
             <div className="p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">
@@ -445,15 +445,15 @@ export const LandingPWASection: React.FC = () => {
                   type="button"
                   onClick={() => setActiveModal(null)}
                   aria-label="Close iOS install guide"
-                  className="rounded-[2px] p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
+                  className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               <ol className="mt-5 space-y-3 text-xs text-slate-700">
-                <li className="flex items-start gap-3 rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-[#1E3A8A] text-[11px] font-extrabold text-white">
+                <li className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1E3A8A] text-[11px] font-extrabold text-white">
                     1
                   </span>
                   <div>
@@ -467,8 +467,8 @@ export const LandingPWASection: React.FC = () => {
                   </div>
                 </li>
 
-                <li className="flex items-start gap-3 rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-[#0D9488] text-[11px] font-extrabold text-white">
+                <li className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0D9488] text-[11px] font-extrabold text-white">
                     2
                   </span>
                   <div>
@@ -487,7 +487,7 @@ export const LandingPWASection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleCopyText(appUrl, 'ios-url')}
-                  className="flex-1 min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
+                  className="flex-1 min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 cursor-pointer"
                 >
                   {copiedKey === 'ios-url' ? <Check className="h-3.5 w-3.5 text-[#10B981]" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{copiedKey === 'ios-url' ? 'Copied App Link' : 'Copy Link'}</span>
@@ -495,7 +495,7 @@ export const LandingPWASection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="flex-1 min-h-[42px] rounded-[2px] bg-[#0D0E10] py-2 text-xs font-bold text-white hover:bg-black cursor-pointer"
+                  className="flex-1 min-h-[42px] rounded-lg bg-[#0D0E10] py-2 text-xs font-bold text-white hover:bg-black cursor-pointer"
                 >
                   Done
                 </button>
@@ -513,7 +513,7 @@ export const LandingPWASection: React.FC = () => {
           aria-modal="true"
           aria-labelledby="landing-setup-guide-title"
         >
-          <div className="w-full max-w-lg rounded-[2px] border border-slate-200 bg-white shadow-2xl overflow-hidden">
+          <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
             <div className="h-1 w-full bg-gradient-to-r from-[#1E3A8A] via-[#0D9488] to-[#F59E0B]" />
             <div className="p-5 sm:p-6 space-y-4">
               <div className="flex items-start justify-between gap-3">
@@ -535,14 +535,14 @@ export const LandingPWASection: React.FC = () => {
                   type="button"
                   onClick={() => setActiveModal(null)}
                   aria-label="Close setup guide"
-                  className="rounded-[2px] p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
+                  className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               {/* Platform Tab Switcher */}
-              <div className="grid grid-cols-3 gap-1.5 rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-1 text-xs font-bold">
+              <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-1 text-xs font-bold">
                 {(
                   [
                     { id: 'apk', label: 'Android APK' },
@@ -554,7 +554,7 @@ export const LandingPWASection: React.FC = () => {
                     key={tab.id}
                     type="button"
                     onClick={() => setGuideTab(tab.id)}
-                    className={`rounded-[2px] py-2 text-center transition-colors cursor-pointer ${
+                    className={`rounded-lg py-2 text-center transition-colors cursor-pointer ${
                       guideTab === tab.id
                         ? 'bg-[#0D0E10] text-[#D2F801]'
                         : 'text-slate-600 hover:text-[#0D0E10]'
@@ -567,13 +567,13 @@ export const LandingPWASection: React.FC = () => {
 
               {guideTab === 'apk' && (
                 <div className="space-y-2.5 text-xs text-slate-700">
-                  <div className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3">
+                  <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
                     <p className="font-bold text-[#0D0E10]">1. Build with Bubblewrap or PWABuilder</p>
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       Use the included <code className="font-mono">twa-manifest.json</code> to generate a real signed Android <code className="font-mono">.apk</code> package for direct sideloading or Google Play.
                     </p>
                   </div>
-                  <div className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3">
+                  <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
                     <p className="font-bold text-[#0D0E10]">2. Host at /downloads/mandairy.apk</p>
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       Drop your compiled APK into <code className="font-mono">public/downloads/mandairy.apk</code> so volunteers can download &amp; install directly without browser prompts.
@@ -584,7 +584,7 @@ export const LandingPWASection: React.FC = () => {
 
               {guideTab === 'ios' && (
                 <div className="space-y-2.5 text-xs text-slate-700">
-                  <div className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3">
+                  <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
                     <p className="font-bold text-[#0D0E10]">1. Open in Apple Safari</p>
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       iOS supports standalone app installation exclusively through Safari Share → Add to Home Screen.
@@ -595,7 +595,7 @@ export const LandingPWASection: React.FC = () => {
 
               {guideTab === 'desktop' && (
                 <div className="space-y-2.5 text-xs text-slate-700">
-                  <div className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3">
+                  <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
                     <p className="font-bold text-[#0D0E10]">Dedicated Mandal Counter Window</p>
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       On Windows/macOS, install from the browser address bar icon to launch Mandairy in its own desktop window with offline fallback.
@@ -604,7 +604,7 @@ export const LandingPWASection: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex items-center justify-between gap-2 rounded-[2px] border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-[11px] text-emerald-950">
+              <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-[11px] text-emerald-950">
                 <span className="inline-flex items-center gap-1.5 font-semibold">
                   <ShieldCheck className="h-4 w-4 text-[#10B981] shrink-0" />
                   <span>Digital Asset Links &amp; Service Worker configured</span>
@@ -621,7 +621,7 @@ export const LandingPWASection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="w-full min-h-[42px] rounded-[2px] bg-[#0D0E10] py-2 text-xs font-bold text-white hover:bg-black cursor-pointer"
+                className="w-full min-h-[42px] rounded-lg bg-[#0D0E10] py-2 text-xs font-bold text-white hover:bg-black cursor-pointer"
               >
                 Close Guide
               </button>

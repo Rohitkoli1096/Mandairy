@@ -223,11 +223,11 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
   return (
     <div className="space-y-6">
       {/* Bright Architectural Header */}
-      <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-        <div className="h-1 w-full bg-gradient-to-r from-[#10B981] via-[#D2F801] to-[#0D0E10]" />
+      <section className="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-xs">
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#10B981] via-[#D2F801] to-[#0D0E10]" />
         <div className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0D0E10] text-[#D2F801]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0D0E10] text-[#D2F801]">
               <QrCode className="h-5 w-5" />
             </div>
             <div>
@@ -252,7 +252,7 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
               type="button"
               onClick={() => setIsKioskMode(true)}
               disabled={!qrData}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Maximize2 className="h-3.5 w-3.5 text-[#10B981]" />
               <span>Kiosk Display</span>
@@ -260,7 +260,7 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
             <button
               type="button"
               onClick={onOpenIncomeModal}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#D2F801] border border-[#BFE200] px-4 py-2.5 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
             >
               <PlusCircle className="h-4 w-4" />
               <span>Issue Receipt</span>
@@ -312,17 +312,17 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
                       }
                       setTheme(item.id);
                     }}
-                    className={`rounded-[2px] border p-2.5 text-left transition-colors cursor-pointer ${
+                    className={`rounded-xl border p-3 text-left transition-all cursor-pointer ${
                       !unlocked
                         ? 'border-slate-200 bg-slate-50 opacity-75 hover:border-slate-300'
                         : selected
-                        ? 'border-[#0D0E10] bg-[#F8FAFC]'
+                        ? 'border-[#0D0E10] bg-[#F8FAFC] shadow-2xs'
                         : 'border-slate-200 bg-white hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className={`h-3.5 w-3.5 rounded-[1px] border-2 shrink-0 ${item.swatch}`} />
+                        <span className={`h-4 w-4 rounded-full border-2 shrink-0 ${item.swatch}`} />
                         <span className="text-[11px] font-extrabold text-[#0D0E10] truncate">{item.label}</span>
                       </div>
                       {!unlocked && <Lock className="h-3 w-3 text-amber-600 shrink-0" />}
@@ -349,7 +349,7 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
                     key={preset.label}
                     type="button"
                     onClick={() => setAmount(preset.value)}
-                    className={`rounded-lg px-2 py-2 text-xs font-bold tabular-nums transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`min-h-[38px] rounded-lg px-3 py-2 text-xs font-bold tabular-nums transition-colors cursor-pointer whitespace-nowrap ${
                       isSelected
                         ? 'bg-[#0D0E10] text-[#D2F801]'
                         : 'border border-slate-200 bg-[#F8FAFC] text-slate-700 hover:bg-slate-100'
@@ -443,7 +443,7 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
                 type="button"
                 onClick={handleCopyDeepLink}
                 disabled={!qrData?.upiString}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-white py-2 text-[11px] font-bold text-[#0D0E10] hover:bg-emerald-50 disabled:opacity-50 cursor-pointer"
+                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-white py-2 text-[11px] font-bold text-[#0D0E10] hover:bg-emerald-50 disabled:opacity-50 cursor-pointer"
               >
                 {copiedMode === 'link' ? <Check className="h-3.5 w-3.5 text-[#10B981]" /> : <Link2 className="h-3.5 w-3.5 text-[#10B981]" />}
                 <span>{copiedMode === 'link' ? 'UPI Link Copied' : 'Copy UPI Link'}</span>
@@ -451,7 +451,7 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
               <button
                 type="button"
                 onClick={handleShareWhatsapp}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#25D366] py-2 text-[11px] font-bold text-white hover:bg-[#1EAD54] cursor-pointer"
+                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#25D366] py-2 text-[11px] font-bold text-white hover:bg-[#1EAD54] cursor-pointer"
               >
                 <Share2 className="h-3.5 w-3.5" />
                 <span>WhatsApp Appeal</span>
@@ -465,7 +465,7 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
               type="button"
               onClick={handleDownloadPng}
               disabled={!qrData || exportingType !== null}
-              className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white py-2.5 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+              className="flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white py-2.5 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
             >
               <ImageIcon className="h-4 w-4 text-[#0D0E10]" />
               <span>{exportingType === 'png' ? 'Rendering...' : 'Download PNG'}</span>
@@ -474,7 +474,7 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
               type="button"
               onClick={handleDownloadPdf}
               disabled={!qrData || exportingType !== null}
-              className="flex items-center justify-center gap-2 rounded-lg bg-[#0D0E10] py-2.5 text-xs font-bold text-[#D2F801] hover:bg-black disabled:opacity-50 cursor-pointer"
+              className="flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#0D0E10] py-2.5 text-xs font-bold text-[#D2F801] hover:bg-black disabled:opacity-50 cursor-pointer"
             >
               <FileText className="h-4 w-4" />
               <span>{exportingType === 'pdf' ? 'Rendering...' : 'A4 Poster PDF'}</span>
@@ -555,7 +555,7 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#0D0E10] p-6 sm:p-10 text-white">
           <div className="w-full max-w-2xl flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <MandairyLogo className="h-12 w-12 shrink-0 rounded-sm" />
+              <MandairyLogo className="h-12 w-12 shrink-0 rounded-xl" />
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-widest text-[#D2F801]">
                   {tagline}
@@ -566,7 +566,7 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
             <button
               type="button"
               onClick={() => setIsKioskMode(false)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/20 cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/20 cursor-pointer"
             >
               <Minimize2 className="h-4 w-4" />
               <span>Exit Kiosk</span>
@@ -599,7 +599,7 @@ export const QrStandeeHub: React.FC<QrStandeeHubProps> = ({
                   key={preset.label}
                   type="button"
                   onClick={() => setAmount(preset.value)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-bold tabular-nums cursor-pointer ${
+                  className={`rounded-lg px-3.5 py-2 text-xs font-bold tabular-nums cursor-pointer ${
                     amount === preset.value
                       ? 'bg-[#D2F801] text-[#0D0E10]'
                       : 'border border-white/20 bg-white/5 text-slate-300 hover:bg-white/15'

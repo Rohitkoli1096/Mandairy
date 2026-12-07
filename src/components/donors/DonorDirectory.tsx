@@ -156,7 +156,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
   return (
     <div className="space-y-5">
       {/* Header Bar */}
-      <div className="rounded-[2px] border border-slate-200 bg-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-3xl border border-slate-200 bg-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg sm:text-xl font-extrabold text-[#0D0E10] font-heading tracking-tight">
             Donors &amp; Patrons Directory
@@ -170,7 +170,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
           <button
             type="button"
             onClick={handleExportDonorsExcel}
-            className="inline-flex items-center gap-1.5 rounded-[2px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
           >
             <FileSpreadsheet className="h-3.5 w-3.5 text-[#10B981]" />
             <span>{entitlements.styledExcel ? 'Export Excel' : 'Export CSV'}</span>
@@ -179,7 +179,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#D2F801] border border-[#BFE200] px-5 py-2 text-xs font-extrabold text-[#0D0E10] hover:bg-[#C3E800] transition-colors cursor-pointer whitespace-nowrap"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>Add Patron</span>
@@ -195,9 +195,9 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
               key={donor.id}
               type="button"
               onClick={() => handleSelectDonor(donor)}
-              className={`text-left cursor-pointer rounded-[2px] p-4 transition-colors border ${
+              className={`text-left cursor-pointer rounded-2xl p-4 transition-all border ${
                 idx === 0
-                  ? 'border-[#10B981] bg-white'
+                  ? 'border-[#10B981] bg-white shadow-xs'
                   : 'border-slate-200 bg-white hover:border-slate-300'
               }`}
             >
@@ -205,13 +205,13 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
                 <span className="font-mono text-[11px] font-bold text-slate-500 tabular-nums">
                   Rank #{idx + 1} · {idx === 0 ? 'Main Patron' : 'Key Contributor'}
                 </span>
-                <span className="font-mono text-[11px] font-bold text-[#10B981] tabular-nums">
+                <span className="rounded-lg bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#059669] tabular-nums">
                   {donor.donationCount} receipts
                 </span>
               </div>
-              <h4 className="mt-2 font-bold text-[#0D0E10] text-sm truncate">{donor.fullName}</h4>
+              <h4 className="mt-2.5 font-bold text-[#0D0E10] text-sm truncate">{donor.fullName}</h4>
               <p className="text-xs text-slate-500 mt-0.5 font-mono">{donor.mobile}</p>
-              <div className="mt-3 flex items-baseline justify-between border-t border-slate-100 pt-2 text-xs">
+              <div className="mt-3 flex items-baseline justify-between border-t border-slate-100 pt-2.5 text-xs">
                 <span className="text-slate-500">Lifetime Vargani</span>
                 <span className="font-mono font-extrabold text-[#0D0E10] text-sm tabular-nums">
                   ₹{donor.totalDonation.toLocaleString('en-IN')}
@@ -223,22 +223,22 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
       )}
 
       {/* Search, Filter & Directory Table */}
-      <div className="rounded-[2px] border border-slate-200 bg-white overflow-hidden">
+      <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
         <div className="p-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search donor by name, mobile, or address..."
-              className="w-full rounded-[2px] border border-slate-200 bg-[#F8FAFC] pl-9 pr-8 py-2 text-xs font-medium text-[#0D0E10] focus:border-[#0D0E10] focus:bg-white focus:outline-none"
+              className="w-full min-h-[40px] rounded-xl border border-slate-200 bg-[#F8FAFC] pl-9.5 pr-8 py-2 text-xs font-medium text-[#0D0E10] focus:border-[#0D0E10] focus:bg-white focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-2.5 text-slate-400 hover:text-[#0D0E10] cursor-pointer"
+                className="absolute right-3 top-2.5 text-slate-400 hover:text-[#0D0E10] cursor-pointer"
                 aria-label="Clear donor search"
               >
                 <X className="h-3.5 w-3.5" />
@@ -247,11 +247,11 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-0.5 text-xs">
+            <div className="inline-flex items-center rounded-xl border border-slate-200 bg-[#F8FAFC] p-1 text-xs gap-0.5">
               <button
                 type="button"
                 onClick={() => setSegmentFilter('ALL')}
-                className={`rounded-[1px] px-2.5 py-1 font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`rounded-lg px-3 py-1 font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   segmentFilter === 'ALL' ? 'bg-[#0D0E10] text-white' : 'text-slate-600 hover:text-[#0D0E10]'
                 }`}
               >
@@ -260,7 +260,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
               <button
                 type="button"
                 onClick={() => setSegmentFilter('REPEAT')}
-                className={`rounded-[1px] px-2.5 py-1 font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`rounded-lg px-3 py-1 font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   segmentFilter === 'REPEAT' ? 'bg-[#0D0E10] text-white' : 'text-slate-600 hover:text-[#0D0E10]'
                 }`}
               >
@@ -269,7 +269,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
               <button
                 type="button"
                 onClick={() => setSegmentFilter('PATRON')}
-                className={`rounded-[1px] px-2.5 py-1 font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`rounded-lg px-3 py-1 font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   segmentFilter === 'PATRON' ? 'bg-[#0D0E10] text-white' : 'text-slate-600 hover:text-[#0D0E10]'
                 }`}
               >
@@ -281,7 +281,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
               value={pageSize}
               onChange={(e) => setPageSize(Number(e.target.value))}
               aria-label="Donors rows per page"
-              className="rounded-[2px] border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0D0E10] cursor-pointer tabular-nums"
+              className="min-h-[38px] rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0D0E10] cursor-pointer tabular-nums"
             >
               <option value={25}>25 / page</option>
               <option value={50}>50 / page</option>
@@ -301,16 +301,16 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
         ) : (
           <>
             {/* Mobile Tap Cards */}
-            <div className="md:hidden p-3.5 space-y-3 max-h-[58vh] overflow-y-auto">
+            <div className="md:hidden p-3.5 space-y-3 max-h-[60vh] overflow-y-auto">
               {pagedDonors.map((donor) => (
                 <div
                   key={donor.id}
                   onClick={() => handleSelectDonor(donor)}
-                  className="rounded-[2px] border border-slate-200 bg-[#FAFAFA] p-3.5 space-y-2.5 cursor-pointer hover:border-slate-300 transition-colors"
+                  className="rounded-2xl border border-slate-200 bg-[#FAFAFA] p-4 space-y-2.5 cursor-pointer hover:border-slate-300 transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200/70 text-[11px] font-bold text-[#0D0E10]">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white border border-slate-200 text-xs font-bold text-[#0D0E10]">
                         {getInitials(donor.fullName)}
                       </div>
                       <div className="min-w-0">
@@ -327,11 +327,13 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between border-t border-slate-200/80 pt-2 text-[11px]">
+                  <div className="flex items-center justify-between border-t border-slate-200/80 pt-2.5 text-[11px]">
                     <span className="text-slate-500 truncate max-w-[65%]">
                       {donor.address || 'Address not set'}
                     </span>
-                    <span className="font-bold text-[#0D0E10] shrink-0">View Hisab →</span>
+                    <span className="rounded-lg bg-white border border-slate-200 px-3 py-1 font-bold text-[#0D0E10] shrink-0">
+                      View Hisab →
+                    </span>
                   </div>
                 </div>
               ))}
@@ -395,7 +397,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
                             e.stopPropagation();
                             handleSelectDonor(donor);
                           }}
-                          className="inline-flex items-center gap-1 rounded-[2px] border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold text-[#0D0E10] hover:bg-slate-100 cursor-pointer"
                         >
                           <Eye className="h-3 w-3" />
                           <span>Hisab</span>
@@ -417,7 +419,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
                     type="button"
                     disabled={safePage <= 1}
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    className="inline-flex items-center gap-1 rounded-[2px] border border-slate-200 bg-white px-2 py-1 font-semibold text-[#0D0E10] disabled:opacity-40 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1 font-semibold text-[#0D0E10] disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     <span>Prev</span>
@@ -426,7 +428,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
                     type="button"
                     disabled={safePage >= totalPages}
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                    className="inline-flex items-center gap-1 rounded-[2px] border border-slate-200 bg-white px-2 py-1 font-semibold text-[#0D0E10] disabled:opacity-40 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1 font-semibold text-[#0D0E10] disabled:opacity-40 cursor-pointer"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -441,9 +443,9 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
       {/* DONOR HISTORY DRAWER */}
       {selectedDonor && (
         <div className="fixed inset-0 z-50 flex items-center justify-end bg-[#0D0E10]/60 backdrop-blur-xs">
-          <div className="relative h-full w-full max-w-md bg-white p-6 shadow-2xl overflow-y-auto flex flex-col justify-between">
+          <div className="relative h-full w-full max-w-md rounded-l-3xl bg-white p-6 shadow-2xl overflow-y-auto flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
                   <h3 className="text-base font-bold text-[#0D0E10]">{selectedDonor.fullName}</h3>
                   <p className="text-xs text-slate-500 font-mono">{selectedDonor.mobile}</p>
@@ -451,13 +453,13 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedDonor(null)}
-                  className="rounded-[2px] p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
+                  className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
-              <div className="mt-4 rounded-[2px] bg-[#0D0E10] p-4 text-center text-white">
+              <div className="mt-4 rounded-2xl bg-[#0D0E10] p-5 text-center text-white">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   Lifetime Contributions
                 </p>
@@ -478,7 +480,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
                   donorHistory.transactions.map((tx) => (
                     <div
                       key={tx.id}
-                      className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3 text-xs"
+                      className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 text-xs"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono font-bold text-[#0D0E10]">
@@ -509,11 +511,11 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
               </div>
             </div>
 
-            <div className="mt-6 border-t border-slate-200 pt-4">
+            <div className="mt-6 border-t border-slate-100 pt-4">
               <button
                 type="button"
                 onClick={() => setSelectedDonor(null)}
-                className="w-full rounded-[2px] bg-[#0D0E10] py-2.5 text-xs font-bold text-white hover:bg-black cursor-pointer"
+                className="w-full min-h-[42px] rounded-lg bg-[#0D0E10] py-2.5 text-xs font-bold text-white hover:bg-black cursor-pointer"
               >
                 Close Profile
               </button>
@@ -525,13 +527,13 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
       {/* ADD DONOR MODAL */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0E10]/60 p-4 backdrop-blur-xs">
-          <div className="relative w-full max-w-md rounded-[2px] border border-slate-200 bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+          <div className="relative w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-[#0D0E10]">Add Patron Profile</h3>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="text-slate-400 hover:text-[#0D0E10] cursor-pointer"
+                className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-[#0D0E10] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -539,7 +541,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
 
             <form onSubmit={handleAddDonor} className="mt-4 space-y-3">
               {errorMsg && (
-                <div className="rounded-[2px] border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
+                <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
                   {errorMsg}
                 </div>
               )}
@@ -553,7 +555,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="e.g. Balasaheb Thorat"
-                  className="w-full rounded-[2px] border border-slate-300 p-2 text-xs text-[#0D0E10]"
+                  className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-[#0D0E10]"
                 />
               </div>
 
@@ -567,7 +569,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
                   value={newMobile}
                   onChange={(e) => setNewMobile(e.target.value)}
                   placeholder="98XXXXXXXX"
-                  className="w-full rounded-[2px] border border-slate-300 p-2 text-xs text-[#0D0E10]"
+                  className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-[#0D0E10]"
                 />
               </div>
 
@@ -578,7 +580,7 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
                   value={newAddress}
                   onChange={(e) => setNewAddress(e.target.value)}
                   placeholder="e.g. Shivaji Nagar, Pune"
-                  className="w-full rounded-[2px] border border-slate-300 p-2 text-xs text-[#0D0E10]"
+                  className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-[#0D0E10]"
                 />
               </div>
 
@@ -586,14 +588,14 @@ export const DonorDirectory: React.FC<DonorDirectoryProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="rounded-[2px] border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="rounded-[2px] bg-[#D2F801] border border-[#BFE200] px-5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] disabled:opacity-50 cursor-pointer"
+                  className="rounded-lg bg-[#D2F801] border border-[#BFE200] px-5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] disabled:opacity-50 cursor-pointer"
                 >
                   {isSaving ? 'Saving...' : 'Save Profile'}
                 </button>

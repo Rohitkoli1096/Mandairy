@@ -216,7 +216,7 @@ export const PublicInfoContent: React.FC<PublicInfoContentProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectPage(item.id)}
-                className={`whitespace-nowrap shrink-0 rounded-lg px-3 py-2 text-xs font-bold border transition-colors cursor-pointer ${
+                className={`whitespace-nowrap shrink-0 rounded-lg px-3.5 py-2 text-xs font-bold border transition-colors cursor-pointer min-h-[38px] ${
                   activePage === item.id
                     ? 'bg-[#0D0E10] border-[#0D0E10] text-white'
                     : 'bg-white border-slate-200 text-slate-600 hover:text-[#0D0E10]'
@@ -264,7 +264,7 @@ export const PublicInfoContent: React.FC<PublicInfoContentProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenAuth('REGISTER')}
-                className="w-full rounded-lg bg-[#D2F801] border border-[#BFE200] py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer transition-colors"
+                className="w-full rounded-lg bg-[#D2F801] border border-[#BFE200] py-2.5 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer transition-colors"
               >
                 Register Mandal Free
               </button>
@@ -297,7 +297,7 @@ export const PublicInfoContent: React.FC<PublicInfoContentProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectPage('features')}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D0E10] px-3.5 py-2 text-xs font-bold text-white hover:bg-black cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#0D0E10] px-4 py-2 text-xs font-bold text-white hover:bg-black cursor-pointer min-h-[38px]"
                     >
                       <span>Explore Features</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -306,7 +306,7 @@ export const PublicInfoContent: React.FC<PublicInfoContentProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenAuth('REGISTER')}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#D2F801] border border-[#BFE200] px-3.5 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#D2F801] border border-[#BFE200] px-4 py-2 text-xs font-bold text-[#0D0E10] hover:bg-[#C3E800] cursor-pointer min-h-[38px]"
                       >
                         <span>Start Free</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -1158,13 +1158,13 @@ export const PublicInfoContent: React.FC<PublicInfoContentProps> = ({
                           { label: 'Viewer', ok: row.viewer },
                         ];
                         return (
-                          <div key={row.action} className="rounded-[2px] border border-slate-200 bg-[#F8FAFC] p-3 space-y-2">
+                          <div key={row.action} className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-2">
                             <p className="text-xs font-bold text-[#0D0E10]">{row.action}</p>
                             <div className="flex flex-wrap gap-1.5">
                               {roles.map((r) => (
                                 <span
                                   key={r.label}
-                                  className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[10px] font-bold ${
+                                  className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-0.5 text-[10px] font-bold ${
                                     r.ok
                                       ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                                       : 'border-slate-200 bg-white text-slate-400 line-through'
@@ -1715,7 +1715,7 @@ export const PublicInfoContent: React.FC<PublicInfoContentProps> = ({
                 </div>
                 {/* Mobile Plan Switcher */}
                 <div className="md:hidden p-4 space-y-3">
-                  <div className="grid grid-cols-5 gap-1">
+                  <div className="grid grid-cols-5 gap-1.5">
                     {PLAN_TIER_SPECS.map((tier) => {
                       const active = tier.id === mobilePlanTier;
                       return (
@@ -1723,7 +1723,7 @@ export const PublicInfoContent: React.FC<PublicInfoContentProps> = ({
                           key={tier.id}
                           type="button"
                           onClick={() => setMobilePlanTier(tier.id as any)}
-                          className={`rounded-[2px] border px-1 py-2 text-center transition-colors cursor-pointer ${
+                          className={`rounded-xl border px-1 py-2 text-center transition-colors cursor-pointer min-h-[42px] ${
                             active
                               ? 'border-[#0D0E10] bg-[#0D0E10] text-white'
                               : 'border-slate-200 bg-white text-slate-600'
@@ -1737,11 +1737,11 @@ export const PublicInfoContent: React.FC<PublicInfoContentProps> = ({
                       );
                     })}
                   </div>
-                  <div className="divide-y divide-slate-100 rounded-[2px] border border-slate-200 bg-white">
+                  <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white overflow-hidden">
                     {FEATURE_DISTRIBUTION_MATRIX.map((row) => {
                       const val = row[mobilePlanTier];
                       return (
-                        <div key={row.feature} className="flex items-center justify-between gap-3 px-3 py-2.5 text-xs">
+                        <div key={row.feature} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
                           <span className="font-semibold text-[#0D0E10]">{row.feature}</span>
                           <span className="shrink-0">
                             {val === true ? (
@@ -1749,7 +1749,7 @@ export const PublicInfoContent: React.FC<PublicInfoContentProps> = ({
                             ) : val === false ? (
                               <span className="text-slate-300 font-bold">—</span>
                             ) : (
-                              <span className="rounded-[2px] bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-[#0D0E10]">
+                              <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-[#0D0E10]">
                                 {val}
                               </span>
                             )}

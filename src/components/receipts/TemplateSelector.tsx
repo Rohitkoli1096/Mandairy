@@ -168,7 +168,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({ onOpenBillin
       )}
 
       {/* Header Banner */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0D0E10] text-[#D2F801]">
@@ -186,7 +186,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({ onOpenBillin
 
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-xs font-semibold text-slate-500">Active Design:</span>
-            <span className="rounded-md bg-[#0D0E10] px-3 py-1 text-xs font-bold text-[#D2F801] uppercase tracking-wider">
+            <span className="rounded-lg bg-[#0D0E10] px-3.5 py-1 text-xs font-bold text-[#D2F801] uppercase tracking-wider">
               {activeTemplate}
             </span>
           </div>
@@ -194,7 +194,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({ onOpenBillin
 
         {feedbackMsg && (
           <div
-            className={`mt-4 rounded-xl p-3 text-xs font-semibold flex items-center gap-2 border ${
+            className={`mt-4 rounded-2xl p-3 text-xs font-semibold flex items-center gap-2 border ${
               feedbackMsg.type === 'success'
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 : 'bg-red-50 border-red-200 text-red-800'
@@ -210,11 +210,11 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({ onOpenBillin
         )}
 
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t border-slate-100 pt-4 text-[11px]">
-          <div className="border border-slate-200 bg-[#F8FAFC] px-3 py-2">
+          <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5">
             <span className="font-bold text-[#0D0E10]">Free &amp; Starter:</span>{' '}
             <span className="text-slate-500">Classic Edition (₹0) + optional single-template unlock</span>
           </div>
-          <div className="border border-slate-200 bg-[#F8FAFC] px-3 py-2 flex items-center justify-between gap-2">
+          <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 flex items-center justify-between gap-2">
             <span>
               <strong className="text-[#0D0E10]">Growth (₹199):</strong>{' '}
               <span className="text-slate-500">Unlocks Celebration automatically</span>
@@ -229,7 +229,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({ onOpenBillin
               </button>
             )}
           </div>
-          <div className="border border-slate-200 bg-[#F8FAFC] px-3 py-2 flex items-center justify-between gap-2">
+          <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 flex items-center justify-between gap-2">
             <span>
               <strong className="text-[#0D0E10]">Pro &amp; Enterprise:</strong>{' '}
               <span className="text-slate-500">Unlocks Celebration &amp; Pro Signature</span>
@@ -598,7 +598,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({ onOpenBillin
         {/* ============================================================== */}
         {selectedPreview === 'celebration' && (
           <div className="mx-auto max-w-3xl rounded-2xl border-4 border-amber-500 bg-gradient-to-b from-amber-50/80 via-white to-amber-50/50 p-7 shadow-xl text-slate-900 relative overflow-hidden">
-            <div className="absolute top-0 right-0 -mr-6 -mt-6 w-24 h-24 bg-amber-500/10 rounded-none blur-xl pointer-events-none" />
+            <div className="absolute top-0 right-0 -mr-6 -mt-6 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none" />
             <div className="border-2 border-dashed border-amber-300 p-5 rounded-xl">
               <div className="flex flex-col sm:flex-row items-center gap-4 pb-4 border-b-2 border-amber-200 text-center sm:text-left">
                 <MandairyLogo className="h-13 w-13 shrink-0 rounded-sm" />
