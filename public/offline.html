@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <title>Offline · Mandairy</title>
+    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background-color: #f8fafc;
+        background-image:
+          linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+        background-size: 40px 40px;
+        color: #0d0e10;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        width: 100%;
+        max-width: 440px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 2px;
+        overflow: hidden;
+        box-shadow: 0 20px 45px -18px rgba(15, 23, 42, 0.16);
+      }
+      .brand-bar {
+        height: 4px;
+        width: 100%;
+        background: linear-gradient(90deg, #1e3a8a 0%, #0d9488 50%, #f59e0b 100%);
+      }
+      .body {
+        padding: 32px 28px 28px;
+        text-align: center;
+      }
+      .logo-wrap {
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .logo-wrap img {
+        width: 84px;
+        height: 84px;
+        object-fit: contain;
+      }
+      .brand-name {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        background: linear-gradient(90deg, #1e3a8a 0%, #0f766e 50%, #b45309 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .offline-badge {
+        display: inline-block;
+        margin-top: 18px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #b45309;
+      }
+      h1 {
+        margin: 8px 0 10px;
+        font-size: 24px;
+        line-height: 1.2;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: #0d0e10;
+      }
+      p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #475569;
+      }
+      .actions {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .btn-primary {
+        width: 100%;
+        appearance: none;
+        border: 1px solid #1e3a8a;
+        background: #1e3a8a;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 12px 18px;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.15s ease;
+      }
+      .btn-primary:hover {
+        background: #172554;
+      }
+      .btn-primary:active {
+        transform: scale(0.99);
+      }
+      .btn-secondary {
+        width: 100%;
+        display: inline-block;
+        text-decoration: none;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #0d0e10;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: 2px;
+      }
+      .btn-secondary:hover {
+        background: #f8fafc;
+      }
+      .status {
+        margin-top: 16px;
+        font-size: 12px;
+        color: #64748b;
+        min-height: 18px;
+      }
+      .footer {
+        border-top: 1px solid #e2e8f0;
+        background: #f8fafc;
+        padding: 12px 20px;
+        text-align: center;
+        font-size: 11px;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main">
+      <div class="brand-bar" aria-hidden="true"></div>
+      <div class="body">
+        <div class="logo-wrap">
+          <img src="/pwa-192x192.png" alt="Mandairy Logo" />
+        </div>
+        <p class="brand-name">Mandairy</p>
+
+        <div class="offline-badge">No Internet Connection</div>
+        <h1>You are currently offline</h1>
+        <p>
+          Mandairy cannot reach the Mandal ledger server right now. Check your Wi-Fi or mobile
+          data connection, then retry below.
+        </p>
+
+        <div class="actions">
+          <button type="button" id="retry-btn" class="btn-primary">
+            Retry Connection
+          </button>
+          <a href="/" class="btn-secondary">Return to Home</a>
+        </div>
+
+        <p id="status-msg" class="status" aria-live="polite"></p>
+      </div>
+      <footer class="footer">
+        Your Mandal · Your Hisab · One Digital Platform
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var retryBtn = document.getElementById('retry-btn');
+        var statusMsg = document.getElementById('status-msg');
+
+        function attemptReconnect() {
+          if (!retryBtn) return;
+          retryBtn.disabled = true;
+          retryBtn.textContent = 'Checking connection...';
+          if (statusMsg) statusMsg.textContent = '';
+
+          fetch('/api/health', { cache: 'no-store' })
+            .then(function (res) {
+              if (res && res.ok) {
+                window.location.replace('/');
+                return;
+              }
+              throw new Error('Server unreachable');
+            })
+            .catch(function () {
+              if (navigator.onLine) {
+                window.location.reload();
+                return;
+              }
+              retryBtn.disabled = false;
+              retryBtn.textContent = 'Retry Connection';
+              if (statusMsg) {
+                statusMsg.textContent = 'Still offline. Please reconnect to the internet and try again.';
+              }
+            });
+        }
+
+        if (retryBtn) {
+          retryBtn.addEventListener('click', attemptReconnect);
+        }
+
+        window.addEventListener('online', function () {
+          if (statusMsg) {
+            statusMsg.textContent = 'Connection restored. Reopening Mandairy...';
+          }
+          setTimeout(function () {
+            window.location.replace('/');
+          }, 400);
+        });
+      })();
+    </script>
+  </body>
+</html>

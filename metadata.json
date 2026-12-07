@@ -1,0 +1,6 @@
+{
+  "name": "Mandairy",
+  "description": "Digital Mandal & Community Management System - Hisab, Vargani, Receipts, Utsavs, Reports & UPI QR",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
